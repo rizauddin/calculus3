@@ -1,0 +1,134 @@
+% !TEX root = ../../main.tex
+\section{Cross Products}
+\begin{quote}
+``Determining vectors orthogonal to a plane, calculating torque, and finding the area of triangles and parallelograms in 3D.''
+\end{quote}
+Unlike the dot product, the cross product of two vectors results in another vector. This vector is unique because it is orthogonal (perpendicular) to the plane containing the original vectors.
+
+\subsection*{Definition and Calculation}
+For vectors $\vec{a} = \langle a_1, a_2, a_3 \rangle$ and $\vec{b} = \langle b_1, b_2, b_3 \rangle$, the cross product $\vec{a} \times \vec{b}$ is computed using a determinant:
+\[ \vec{a} \times \vec{b} = \begin{vmatrix} \hat{\imath} & \hat{\jmath} & \hat{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix} = (a_2b_3 - a_3b_2)\hat{\imath} - (a_1b_3 - a_3b_1)\hat{\jmath} + (a_1b_2 - a_2b_1)\hat{k} \]
+
+\subsection*{Geometric Properties}
+\begin{itemize}
+    \item \textbf{Orthogonality:} The vector $\vec{a} \times \vec{b}$ is orthogonal to both $\vec{a}$ and $\vec{b}$.
+    \item \textbf{Magnitude:} $|\vec{a} \times \vec{b}| = |\vec{a}||\vec{b}| \sin \theta$, where $\theta$ is the angle between them.
+    \item \textbf{Area of a Parallelogram:} The magnitude $|\vec{a} \times \vec{b}|$ equals the area of the parallelogram determined by $\vec{a}$ and $\vec{b}$.
+    \item \textbf{Area of a Triangle:} The area of a triangle with vertices $A, B, C$ is $\frac{1}{2}|\overrightarrow{AB} \times \overrightarrow{AC}|$.
+\item \textbf{Volume of a Parallelepiped:} 
+The absolute value of the scalar triple product 
+\[
+|\vec{a} \cdot (\vec{b} \times \vec{c})|
+\]
+gives the volume of the parallelepiped determined by $\vec{a}, \vec{b},$ and $\vec{c}$.
+\end{itemize}
+
+\subsection*{Example 1: Computing the Cross Product}
+\textbf{Problem:} Find $\vec{a} \times \vec{b}$ for $\vec{a} = \langle 1, 3, 4 \rangle$ and $\vec{b} = \langle 2, 7, -5 \rangle$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Set up the determinant:
+    \[ \vec{a} \times \vec{b} = \begin{vmatrix} \hat{\imath} & \hat{\jmath} & \hat{k} \\ 1 & 3 & 4 \\ 2 & 7 & -5 \end{vmatrix} \]
+    \item Expand along the first row:
+    \[ = \hat{\imath} \begin{vmatrix} 3 & 4 \\ 7 & -5 \end{vmatrix} - \hat{\jmath} \begin{vmatrix} 1 & 4 \\ 2 & -5 \end{vmatrix} + \hat{k} \begin{vmatrix} 1 & 3 \\ 2 & 7 \end{vmatrix} \]
+    \item Calculate the $2 \times 2$ determinants:
+    \[ = \hat{\imath}(-15 - 28) - \hat{\jmath}(-5 - 8) + \hat{k}(7 - 6) \]
+    \[ = -43\hat{\imath} + 13\hat{\jmath} + \hat{k} = \langle -43, 13, 1 \rangle \]
+\end{enumerate}
+
+\subsection*{Example 2: Area of a Triangle}
+\textbf{Problem:} Find the area of the triangle with vertices $A(1, 1, 1)$, $B(1, 2, 3)$, and $C(2, -2, 4)$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Find vectors $\overrightarrow{AB}$ and $\overrightarrow{AC}$:
+    \[ \overrightarrow{AB} = \langle 1-1, 2-1, 3-1 \rangle = \langle 0, 1, 2 \rangle \]
+    \[ \overrightarrow{AC} = \langle 2-1, -2-1, 4-1 \rangle = \langle 1, -3, 3 \rangle \]
+    \item Compute the cross product $\overrightarrow{AB} \times \overrightarrow{AC}$:
+    \[ \overrightarrow{AB} \times \overrightarrow{AC} = \begin{vmatrix} \hat{\imath} & \hat{\jmath} & \hat{k} \\ 0 & 1 & 2 \\ 1 & -3 & 3 \end{vmatrix} = (3 - (-6))\hat{\imath} - (0 - 2)\hat{\jmath} + (0 - 1)\hat{k} = 9\hat{i} + 2\hat{j} - \hat{k} \]
+    \item Find the magnitude $|\overrightarrow{AB} \times \overrightarrow{AC}|$:
+    \[ |\overrightarrow{AB} \times \overrightarrow{AC}| = \sqrt{9^2 + 2^2 + (-1)^2} = \sqrt{81 + 4 + 1} = \sqrt{86} \]
+    \item \textbf{Calculate Area:}
+    \[ \text{Area} = \frac{1}{2} \sqrt{86} \approx 4.64 \text{ square units} \]
+\end{enumerate}
+
+\subsection*{Example 3: Volume of a Parallelepiped}
+
+\textbf{Problem:} 
+Find the volume of the parallelepiped determined by 
+$\vec{a} = \langle 1, 0, 2 \rangle$, 
+$\vec{b} = \langle 0, 1, 1 \rangle$, 
+and 
+$\vec{c} = \langle 2, -1, 1 \rangle$.
+
+\textbf{Solution:}
+
+\begin{enumerate}
+    \item The volume is given by the absolute value of the scalar triple product:
+    \[
+    V = \left| \vec{a} \cdot (\vec{b} \times \vec{c}) \right|.
+    \]
+
+    \item Compute $\vec{b} \times \vec{c}$:
+    \[
+    \vec{b} \times \vec{c}
+    =
+    \begin{vmatrix}
+    \hat{\imath} & \hat{\jmath} & \hat{k} \\
+    0 & 1 & 1 \\
+    2 & -1 & 1
+    \end{vmatrix}
+    =
+    \langle 2,\; 2,\; -2 \rangle.
+    \]
+
+    \item Compute the scalar triple product:
+    \[
+    \vec{a} \cdot (\vec{b} \times \vec{c})
+    =
+    \langle 1,0,2 \rangle \cdot \langle 2,2,-2 \rangle
+    = 2 + 0 - 4
+    = -2.
+    \]
+
+    \item Take the absolute value:
+    \[
+    V = | -2 | = 2.
+    \]
+\end{enumerate}
+
+\subsection*{Practice Exercise}
+\textbf{Question:} Determine the value of $\alpha$ such that the vectors $\vec{u} = 3\hat{\imath} + \hat{\jmath} - 5\hat{k}$, $\vec{v} = 4\hat{\imath} - 2\hat{\jmath} + \alpha\hat{k}$, and $\vec{w} = \hat{\imath} + 2\hat{\jmath} - 3\hat{k}$ are coplanar. 
+\textit{Hint: Use the scalar triple product $\vec{u} \cdot (\vec{v} \times \vec{w}) = 0$.}
+
+\subsection*{Conceptual Summary: Dot, Cross, and Triple Products}
+
+The dot product, cross product, and scalar triple product measure geometric quantities of increasing dimension:
+
+\begin{itemize}
+    \item \textbf{Dot Product:} 
+    \[
+    \vec{a} \cdot \vec{b} = |\vec{a}||\vec{b}| \cos\theta
+    \]
+    measures alignment and determines the \textbf{angle} between two vectors.
+
+    \item \textbf{Cross Product:} 
+    \[
+    |\vec{a} \times \vec{b}| = |\vec{a}||\vec{b}| \sin\theta
+    \]
+    gives the \textbf{area} of the parallelogram formed by two vectors.
+
+    \item \textbf{Scalar Triple Product:}
+    \[
+    |\vec{a} \cdot (\vec{b} \times \vec{c})|
+    \]
+    gives the \textbf{volume} of the parallelepiped determined by three vectors.
+\end{itemize}
+
+Thus,
+\[
+\text{dot} \rightarrow \text{length/angle (1D)}, \quad
+\text{cross} \rightarrow \text{area (2D)}, \quad
+\text{triple} \rightarrow \text{volume (3D)}.
+\]

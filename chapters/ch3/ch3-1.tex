@@ -1,0 +1,160 @@
+% !TEX root = ../../main.tex
+\section{Functions of Two or More Variables}
+\begin{quote}
+``Exploring domains, ranges, and the visualisation of functions through level curves and surfaces.''
+\end{quote}
+A function of two variables is a rule that assigns to each ordered pair $(x, y)$ in a domain $D$ a unique real number denoted by $f(x, y)$.
+
+\subsection*{Domain and Range}
+\begin{itemize}
+    \item \textbf{Domain ($D$):} The set of all possible input pairs $(x, y)$ for which the function is defined.
+    \item \textbf{Range:} The set of all output values $\{f(x, y) \mid (x, y) \in D\}$.
+\end{itemize}
+
+\subsection*{Level Curves and Surfaces}
+To visualize these functions, we use:
+\begin{itemize}
+    \item \textbf{Graphs:} The surface $S$ with equation $z = f(x, y)$.
+    \item \textbf{Level Curves:} Curves with equations $f(x, y) = k$, where $k$ is a constant in the range of $f$.
+    \item \textbf{Level Surfaces:} For a function of three variables $f(x, y, z)$, surfaces with equation $f(x, y, z) = k$.
+\end{itemize}
+
+\subsection*{Example 1: Finding and Sketching the Domain}
+\textbf{Problem:} Find and sketch the natural domain of $\displaystyle f(x, y) = \frac{\ln(x^2 - y - 1)}{\sqrt{y + x^2}}$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Identify Constraints:}
+    \begin{itemize}
+        \item For the natural logarithm: $x^2 - y - 1 > 0 \implies y < x^2 - 1$.
+        \item For the square root in the denominator: $y + x^2 > 0 \implies y > -x^2$.
+    \end{itemize}
+
+\item \textbf{State Domain:}
+For such a $y$ to exist, we must also have
+\[
+-x^2<x^2-1 \implies 2x^2>1 \implies |x|>\frac{1}{\sqrt{2}}.
+\]
+Hence the natural domain is
+\[
+D=\left\{(x,y)\ \middle|\ y>-x^2,\ y<x^2-1\right\},
+\quad \text{with } |x|>\frac{1}{\sqrt{2}}.
+\]
+
+    \item \textbf{Sketching:}
+    \begin{itemize}
+        \item Draw the boundary parabolas $y = x^2 - 1$ and $y = -x^2$ as dashed lines (since the inequalities are strict).
+        \item Shade the region below $y = x^2 - 1$ and above $y = -x^2$.
+    \end{itemize}
+
+\begin{center}
+
+  \begin{tikzpicture}[scale=0.8]
+\begin{axis}[
+axis lines=middle,
+xmin=-2.5,xmax=2.5,
+ymin=-3,ymax=3,
+xlabel={$x$},
+ylabel={$y$},
+width=0.8\linewidth,
+]
+
+% Upper parabola
+\addplot[dashed,domain=-2.2:2.2,samples=200]
+{ x^2 - 1 };
+
+% Lower parabola
+\addplot[dashed,domain=-2.2:2.2,samples=200]
+{ -x^2 };
+
+% Shaded region
+\addplot[
+domain=-2.2:2.2,
+samples=200,
+name path=upper
+]{x^2 - 1};
+
+\addplot[
+domain=-2.2:2.2,
+samples=200,
+name path=lower
+]{-x^2};
+
+\addplot[
+  pattern=north east lines, pattern color=gray, opacity=0.5] fill between[of=upper and lower,soft clip={domain=-2.2:-0.71}];
+
+% \addplot[
+% fill=blue!20,
+% draw=none
+% ] fill between[of=upper and lower,soft clip={domain=0.71:2.2}];
+
+\addplot[pattern=north east lines, pattern color=gray, opacity=0.5]fill between[of=upper and lower,soft clip={domain=0.71:2.2}];
+
+\node at (axis cs:1.6,2.5) {$y=x^2-1$};
+\node at (axis cs:1.6,-2.5) {$y=-x^2$};
+
+\end{axis}
+\end{tikzpicture}
+
+\end{center}
+
+
+\end{enumerate}
+
+
+
+\subsection*{Example 2: Sketching Level Curves}
+\textbf{Problem:} Sketch the level curves of $f(x, y) = x^2 + 9y^2$ for $k = 9$ and $k = 36$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Set $f(x, y) = k$:}
+    \begin{itemize}
+        \item For $k = 9$: $x^2 + 9y^2 = 9 \implies \frac{x^2}{9} + y^2 = 1$.
+        \item For $k = 36$: $x^2 + 9y^2 = 36 \implies \frac{x^2}{36} + \frac{y^2}{4} = 1$.
+    \end{itemize}
+    \item \textbf{Identify Curves:} These are \textbf{ellipses} centered at the origin.
+    \item \textbf{Sketching:} Draw the two ellipses on the same axes. The ellipse for $k=36$ will be larger and outside the one for $k=9$.
+
+\begin{center}
+
+\begin{tikzpicture}
+\begin{axis}[
+axis lines=middle,
+xmin=-7,xmax=7,
+ymin=-4,ymax=4,
+xlabel={$x$},
+ylabel={$y$},
+width=0.8\linewidth,
+legend style={at={(0.98,0.98)},anchor=north east}
+]
+
+% k = 9 ellipse
+\addplot[
+domain=0:360,
+samples=200,
+thick
+]
+({3*cos(x)},{sin(x)});
+\addlegendentry{$k=9$}
+
+% k = 36 ellipse
+\addplot[
+domain=0:360,
+samples=200,
+dashed,
+thick
+]
+({6*cos(x)},{2*sin(x)});
+\addlegendentry{$k=36$}
+
+\end{axis}
+\end{tikzpicture}
+
+\end{center}
+
+
+\end{enumerate}
+
+\subsection*{Practice Exercise}
+\textbf{Question:} Find and sketch the domain of $f(x, y) = \sqrt{x + y - 4}$. Describe the level curves for this function.

@@ -1,0 +1,174 @@
+% !TEX root = ../../main.tex
+\section{Partial Derivatives}
+\begin{quote}
+``Calculating the rate of change with respect to one variable while treating all other variables as constants.''
+\end{quote}
+If $f$ is a function of two variables $x$ and $y$, its partial derivatives are the functions $f_x$ and $f_y$ defined by:
+\begin{itemize}
+    \item \textbf{Partial derivative with respect to $x$:} $\displaystyle f_x(x, y) = \lim_{h \to 0} \frac{f(x+h, y) - f(x, y)}{h}$ 
+    \item \textbf{Partial derivative with respect to $y$:} $\displaystyle f_y(x, y) = \lim_{h \to 0} \frac{f(x, y+h) - f(x, y)}{h}$ 
+\end{itemize}
+
+\subsection*{Notations}
+For $z = f(x, y)$, we use the following notations:
+\[ f_x = \frac{\partial f}{\partial x} = \frac{\partial z}{\partial x}, \quad f_y = \frac{\partial f}{\partial y} = \frac{\partial z}{\partial y} \]
+
+\subsection*{Rule for Finding Partial Derivatives}
+\begin{enumerate}
+    \item To find $f_x$, regard $y$ as a constant and differentiate $f(x, y)$ with respect to $x$.
+    \item To find $f_y$, regard $x$ as a constant and differentiate $f(x, y)$ with respect to $y$.
+\end{enumerate}
+
+\paragraph{Theorem (Clairaut's Theorem / Equality of Mixed Partials)}
+Let $f(x,y)$ be a function whose second partial derivatives 
+$f_{xy}$ and $f_{yx}$ are continuous in a neighbourhood of a point $(a,b)$.
+Then
+\[
+f_{xy}(a,b) = f_{yx}(a,b).
+\]
+
+In particular, if the second partial derivatives are continuous throughout a region, then
+\[
+f_{xy} = f_{yx}
+\quad \text{throughout that region.}
+\]
+
+\subsection*{Example 1: Finding First Partial Derivatives}
+\textbf{Problem:} Find the first partial derivatives of $f(x, y) = x^4y^3 - 8x^2y$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{With respect to $x$ (treat $y$ as constant):}
+    \[ f_x(x, y) = \frac{\partial}{\partial x}(x^4y^3 - 8x^2y) = 4x^3y^3 - 16xy \]
+    \item \textbf{With respect to $y$ (treat $x$ as constant):}
+    \[ f_y(x, y) = \frac{\partial}{\partial y}(x^4y^3 - 8x^2y) = 3x^4y^2 - 8x^2 \]
+\end{enumerate}
+
+
+\subsection*{Example 2: Mixed Partial Derivatives}
+
+\textbf{Problem:} 
+Find the mixed partial derivatives $f_{xy}$ and $f_{yx}$ 
+for the function
+\[
+f(x,y) = x^2y^3 + e^{xy}.
+\]
+Verify whether they are equal.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item First compute $f_x$:
+    \[
+    f_x = \frac{\partial}{\partial x}(x^2y^3 + e^{xy})
+    = 2xy^3 + e^{xy}\cdot y.
+    \]
+
+    \item Now differentiate $f_x$ with respect to $y$:
+    \[
+    f_{xy}
+    = \frac{\partial}{\partial y}
+      \left(2xy^3 + y e^{xy}\right).
+    \]
+
+    \[
+    f_{xy}
+    = 6xy^2 + e^{xy} + xy e^{xy}.
+    \]
+
+    \item Next compute $f_y$:
+    \[
+    f_y
+    = \frac{\partial}{\partial y}(x^2y^3 + e^{xy})
+    = 3x^2y^2 + e^{xy}\cdot x.
+    \]
+
+    \item Differentiate $f_y$ with respect to $x$:
+    \[
+    f_{yx}
+    = \frac{\partial}{\partial x}
+      \left(3x^2y^2 + x e^{xy}\right).
+    \]
+
+    \[
+    f_{yx}
+    = 6xy^2 + e^{xy} + xy e^{xy}.
+    \]
+
+    \item \textbf{Conclusion:}
+    \[
+    f_{xy} = f_{yx}.
+    \]
+
+    Since $f$ is composed of polynomials and exponential functions,
+    which have continuous second partial derivatives,
+    the mixed partials are equal.
+\end{enumerate}
+
+\subsection*{Example 3: Mixed Partials Not Equal (Continuity Fails)}
+
+\textbf{Problem:}
+Consider the function
+\[
+f(x,y)=
+\begin{cases}
+\dfrac{xy(x^2-y^2)}{x^2+y^2}, & (x,y)\neq(0,0),\\[6pt]
+0, & (x,y)=(0,0).
+\end{cases}
+\]
+Show that $f_{xy}(0,0) \neq f_{yx}(0,0)$.
+
+\textbf{Solution:}
+
+\begin{enumerate}
+    \item First compute $f_x(0,y)$ using the definition of partial derivative:
+    \[
+    f_x(0,y)
+    = \lim_{h\to 0} \frac{f(h,y)-f(0,y)}{h}.
+    \]
+
+    Substituting into the formula and simplifying gives
+    \[
+    f_x(0,y) = -y.
+    \]
+
+    Hence
+    \[
+    f_{xy}(0,0)
+    = \frac{\partial}{\partial y}(-y)\bigg|_{y=0}
+    = -1.
+    \]
+
+    \item Next compute $f_y(x,0)$:
+    \[
+    f_y(x,0)
+    = \lim_{k\to 0} \frac{f(x,k)-f(x,0)}{k}.
+    \]
+
+    Simplifying gives
+    \[
+    f_y(x,0) = x.
+    \]
+
+    Hence
+    \[
+    f_{yx}(0,0)
+    = \frac{\partial}{\partial x}(x)\bigg|_{x=0}
+    = 1.
+    \]
+
+    \item \textbf{Conclusion:}
+    \[
+    f_{xy}(0,0)=-1
+    \quad\text{and}\quad
+    f_{yx}(0,0)=1.
+    \]
+
+    Therefore, the mixed partial derivatives are not equal at $(0,0)$.
+
+    \paragraph{Remark:}
+In this example, the second partial derivatives are not continuous at $(0,0)$.
+Clairaut's Theorem does not apply, which explains why the mixed partials are unequal.
+\end{enumerate}
+
+\subsection*{Practice Exercise}
+\textbf{Question:} Find the first partial derivatives of $f(x, y) = e^x \sin y + x^2 \cos(xy)$.

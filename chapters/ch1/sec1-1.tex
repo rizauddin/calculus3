@@ -1,0 +1,207 @@
+% !TEX root = ../../main.tex
+\section{Parametric Equations}
+\begin{quote}
+``Defining $x$ and $y$ as functions of a parameter $t$, such as $x = f(t)$ and $y = g(t)$.''
+\end{quote}
+Parametric equations define a curve by expressing $x$ and $y$ as functions of a third variable, $t$, known as the parameter. To solve these problems effectively, we focus on conversion to Cartesian form and analyzing the curve's motion.
+
+\subsection*{Example 1: Eliminating the Parameter}
+\textbf{Problem:} Determine the Cartesian equation of the curve $Z$ represented by the parametric equations:
+\[ x = 1 + 4\sqrt{t}, \quad y = 3t - 1 \quad \text{for } 0 \leq t \leq 4 \]
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Solve for $\sqrt{t}$ in the equation for $x$:
+    \[ x - 1 = 4\sqrt{t} \implies \sqrt{t} = \frac{x - 1}{4} \]
+    \item Square both sides to find $t$:
+    \[ t = \left( \frac{x - 1}{4} \right)^2 = \frac{(x - 1)^2}{16} \]
+    \item Substitute this expression for $t$ into the equation for $y$:
+    \[ y = 3\left( \frac{(x - 1)^2}{16} \right) - 1 \]
+    \item Final Cartesian Equation:
+    \[ y = \frac{3}{16}(x - 1)^2 - 1 \]
+    
+    \item Domain Restriction:
+    Since $\sqrt{t} \geq 0$, we must have
+    \[
+    \frac{x - 1}{4} \geq 0 \implies x \geq 1.
+    \]
+    %Given $0 \leq t \leq 4$, then $0 \leq \sqrt{t} \leq 2$, hence
+    If $t=0$, then $x=1 + 4(0)=1$; if $t=4$, then $x=1+4(2)=9$. Thus, the range of $x$ is
+    \[
+    1 \leq x \leq 9.
+    \]
+    Therefore, the curve represents only the portion of the parabola
+    \[
+    y = \frac{3}{16}(x - 1)^2 - 1
+    \]
+    for $1 \leq x \leq 9$.   
+    
+\end{enumerate}
+
+
+
+\subsection*{Example 2: Sketching and Orientation}
+\textbf{Problem:} Sketch the curve $Z$ from Example 1. Indicate the initial point, terminal point, and direction of motion.
+
+\textbf{Solution:}
+\begin{itemize}
+    \item \textbf{Initial Point ($t=0$):} 
+    $x = 1 + 4\sqrt{0} = 1$, $y = 3(0) - 1 = -1$. Point: $(1, -1)$.
+    \item \textbf{Terminal Point ($t=4$):} 
+    $x = 1 + 4\sqrt{4} = 9$, $y = 3(4) - 1 = 11$. Point: $(9, 11)$.
+    \item \textbf{Direction:} As $t$ increases from 0 to 4, both $x$ and $y$ increase. The direction of motion is from $(1, -1)$ to $(9, 11)$.
+        \item Justification of Direction:
+    Since
+    \[
+    \frac{dy}{dt} = 3 > 0,
+    \]
+    the $y$-coordinate increases for all $t$ in $[0,4]$. 
+    Also,
+    \[
+    x = 1 + 4\sqrt{t}
+    \]
+    is an increasing function on $[0,4]$. For $t > 0$,
+    \[
+    \frac{dx}{dt} = \frac{2}{\sqrt{t}} > 0.
+    \]
+    Hence, the motion proceeds from left to right and upward as $t$ increases.
+    
+   \item \textbf{Sketch of the Curve and Orientation:}
+   
+   \begin{center}
+   \begin{tikzpicture}
+   \begin{axis}[
+       axis lines=middle,
+       xlabel={$x$},
+       ylabel={$y$},
+       xmin=0, xmax=11,
+       ymin=-4, ymax=15,
+       samples=200,
+       width=0.75\linewidth,
+       height=0.45\linewidth,
+       grid=both,
+       minor tick num=1,
+   ]
+   % Curve Z: y = (3/16)(x-1)^2 - 1, restricted to 1 <= x <= 9
+   \addplot[domain=1:9, thick] { (3/16)*(x-1)^2 - 1 };
+   
+   % Initial and terminal points
+   \addplot[only marks, mark=*] coordinates {(1,-1)};
+   \addplot[only marks, mark=*] coordinates {(9,11)};
+   
+   \node[anchor=north east] at (axis cs:3,-1) {$ (1,-1)\ (t=0)$};
+   \node[anchor=south west] at (axis cs:8,11) {$ (9,11)\ (t=4)$};   
+   
+   % Direction arrow (approximate along the curve)
+   \addplot[
+       domain=3:5,
+       thick,
+       -{Latex[length=3mm]},
+   ] { (3/16)*(x-1)^2 - 1 };
+   
+   \end{axis}
+   \end{tikzpicture}
+   \end{center}
+
+% \typeout{=== BEFORE PARAMETRIC SKETCH ===}
+% \item \textbf{Sketch of the Curve and Orientation:}
+
+% \begin{center}
+% \begin{tikzpicture}
+
+% % Precompute key points (avoids TeX hanging on expressions inside coordinates/nodes)
+% \pgfmathsetmacro{\xtwo}{1 + 4*sqrt(2)}
+% \pgfmathsetmacro{\ytwo}{3*2 - 1}
+
+% \begin{axis}[
+%     axis lines=middle,
+%     xlabel={$x$},
+%     ylabel={$y$},
+%     xmin=0, xmax=10,
+%     ymin=-2, ymax=12,
+%     samples=120,
+%     width=0.75\linewidth,
+%     height=0.45\linewidth,
+%     grid=both,
+%     minor tick num=1,
+% ]
+
+% % Parametric curve: x(t)=1+4sqrt(t), y(t)=3t-1, 0<=t<=4
+% \addplot[
+%     domain=0:4,
+%     thick,
+%     -{Latex[length=3mm]},
+% ]
+% ({1 + 4*sqrt(x)}, {3*x - 1});
+
+% % Mark and label key points: t=0,2,4
+% \addplot[only marks, mark=*] coordinates {(1,-1)};
+% \node[anchor=north east] at (axis cs:1,-1) {$(1,-1)\ (t=0)$};
+
+% \addplot[only marks, mark=*] coordinates {(\xtwo,\ytwo)};
+% \node[anchor=south west] at (axis cs:\xtwo,\ytwo) {$(\xtwo,\ytwo)\ (t=2)$};
+
+% \addplot[only marks, mark=*] coordinates {(9,11)};
+% \node[anchor=south west] at (axis cs:9,11) {$(9,11)\ (t=4)$};
+
+% \end{axis}
+% \end{tikzpicture}
+% \end{center}
+% \typeout{=== AFTER PARAMETRIC SKETCH ===}
+
+\end{itemize}
+
+
+
+\subsection*{Exercise for Students}
+Find the equation of the tangent line to the curve $x = 2t + 4, y = 4t^3 - 4t^2$ at $t = 1$ without eliminating the parameter.
+
+
+\subsection*{Example 3: Finding the Slope of the Tangent Line}
+\textbf{Problem:} Find the slope of the tangent line to the curve $C$ represented by the parametric equations $x = 4t - t^2 + 2$ and $y = 4t - 2$ at $t = 1$ without eliminating the parameter.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Find the derivatives of $x$ and $y$ with respect to $t$:
+    \[ \frac{dx}{dt} = 4 - 2t \]
+    \[ \frac{dy}{dt} = 4 \]
+    \item Use the formula for the slope $\frac{dy}{dx}$:
+    \[ \frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{4}{4 - 2t} \]
+    \item Substitute $t = 1$ to find the numerical slope:
+    \[ \left. \frac{dy}{dx} \right|_{t=1} = \frac{4}{4 - 2(1)} = \frac{4}{2} = 2 \]
+        \item \textbf{Remark:}
+    
+    A tangent line exists provided $\frac{dx}{dt} \neq 0$. 
+    
+    Since
+    \[
+    \frac{dx}{dt} = 4 - 2t,
+    \]
+    the curve would have a vertical tangent when $4 - 2t = 0$, that is, at $t = 2$.
+    
+    At $t = 1$, $\frac{dx}{dt} = 2 \neq 0$, so the slope is well-defined.
+\end{enumerate}
+
+\subsection*{Example 4: Equation of a Tangent Line at a Point}
+\textbf{Problem:} Find an equation of the tangent line to the curve in Example 3 at the point $(5, 2)$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Verify the value of $t$:} Since the point $(5, 2)$ is given, find the $t$ that corresponds to $y = 2$:
+    \[ 2 = 4t - 2 \implies 4t = 4 \implies t = 1 \]
+    \item \textbf{Use the slope from Example 3:} We already calculated that at $t = 1$, the slope $m = 2$.
+    \item \textbf{Apply the point-slope form:} Using the point $(x_1, y_1) = (5, 2)$ and $m = 2$:
+    \[ y - y_1 = m(x - x_1) \]
+    \[ y - 2 = 2(x - 5) \]
+    \item \textbf{Simplify to slope-intercept form:}
+    \[ y - 2 = 2x - 10 \implies y = 2x - 8 \]
+\end{enumerate}
+
+
+
+\subsection*{Workbook Practice Task}
+\textbf{Question:} A curve is defined by $x = t - \sin t$ and $y = 1 - \cos t$. 
+\begin{enumerate}
+    \item Find the slope of the tangent line at $t = \pi/3$.
+    \item Find the full equation of the tangent line at that point.
+\end{enumerate}

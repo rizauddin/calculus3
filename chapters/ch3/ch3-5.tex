@@ -1,0 +1,57 @@
+% !TEX root = ../../main.tex
+\section{Tangent Plane; Total Differentials}
+
+\begin{quote}
+\begin{itemize}
+    \item \textbf{Tangent Plane:} Finding the linear approximation of a surface at a specific point.
+    \item \textbf{Total Differentials:} Using $dz$ to approximate small changes in function values.
+\end{itemize}
+\end{quote}
+\subsection*{The Tangent Plane}
+For a surface defined by $z = f(x, y)$, the equation of the tangent plane at the point $P(x_0, y_0, z_0)$ is:
+\[ z - z_0 = f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0) \]
+
+\subsection*{Example 1: Finding the Equation of a Tangent Plane}
+\textbf{Problem:} Find the equation of the tangent plane to the surface $f(x, y) = y^2 e^{-2x}$ at the point $P(1, 1)$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Find the z-coordinate:}
+    $z_0 = f(1, 1) = (1)^2 e^{-2(1)} = e^{-2}$.
+    \item \textbf{Calculate partial derivatives:}
+    $f_x(x, y) = -2y^2 e^{-2x} \implies f_x(1, 1) = -2(1)^2 e^{-2} = -2e^{-2}$.
+    $f_y(x, y) = 2y e^{-2x} \implies f_y(1, 1) = 2(1) e^{-2} = 2e^{-2}$.
+    \item \textbf{Apply the tangent plane formula:}
+    \[ z - e^{-2} = -2e^{-2}(x - 1) + 2e^{-2}(y - 1) \]
+    \item \textbf{Simplify:}
+    Divide by $e^{-2}$: $z e^2 - 1 = -2(x - 1) + 2(y - 1)$
+    $z e^2 - 1 = -2x + 2 + 2y - 2$
+    $2x - 2y + e^2 z = 1$.
+\end{enumerate}
+
+\subsection*{Total Differentials}
+The total differential $dz$ represents the change in the linear approximation of $z$ and is defined as:
+\[ dz = f_x(x, y) \, dx + f_y(x, y) \, dy \]
+This is used to approximate the actual change $\Delta z \approx dz$ when $x$ and $y$ change by small amounts $dx$ and $dy$.
+
+\subsection*{Example 2: Numerical Approximation}
+\textbf{Problem:} Use total differentials to approximate the value of $\sqrt[3]{27.01} \sqrt{24.7}$, correct to 3 decimal places.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Define the function:} Let $\displaystyle f(x, y) = \sqrt[3]{x} \sqrt{y} = x^{1/3} y^{1/2}$.
+    \item \textbf{Choose convenient points:} Let $(x, y) = (27, 25)$.
+    \item \textbf{Identify increments:} $dx = 0.01$ and $dy = -0.3$.
+    \item \textbf{Find partial derivatives at $(27, 25)$:}
+    $\displaystyle f_x = \frac{1}{3} x^{-2/3} y^{1/2} = \frac{\sqrt{25}}{3(\sqrt[3]{27})^2} = \frac{5}{3(9)} = \frac{5}{27}$.
+    $\displaystyle f_y = \frac{1}{2} x^{1/3} y^{-1/2} = \frac{\sqrt[3]{27}}{2\sqrt{25}} = \frac{3}{2(5)} = \frac{3}{10}$.
+    \item \textbf{Calculate $dz$:}
+    \[ dz = f_x \, dx + f_y \, dy = \left(\frac{5}{27}\right)(0.01) + \left(\frac{3}{10}\right)(-0.3) \]
+    \[ dz = 0.00185 - 0.09 = 14.91185 \approx -0.08815 \]
+    \item \textbf{Final approximation:}
+    $f(27.01, 24.7) \approx f(27, 25) + dz = (3)(5) - 0.08815 = 14.912$ (Rounded to 3 decimal places).
+\end{enumerate}
+
+
+\subsection*{Practice Exercise}
+\textbf{Question:} The temperature $T$ at point $(x, y, z)$ is given by $\displaystyle T = \frac{100}{x^2 + y^2 + z^2}$. Use differentials to approximate the temperature difference between points $(3, 1, 3)$ and $(3.01, 0.98, 3.01)$.

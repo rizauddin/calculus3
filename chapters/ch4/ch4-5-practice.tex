@@ -1,0 +1,54 @@
+\subsection*{Practice Exercise}
+\textbf{Question:} Use spherical coordinates to find the volume of the solid that lies within the sphere
+$x^2+y^2+z^2=4$ and above the cone $z=\sqrt{x^2+y^2}$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Describe the surfaces in spherical coordinates.}
+
+    The sphere $x^2+y^2+z^2=4$ becomes
+    \[
+    \rho = 2.
+    \]
+
+    The cone $z=\sqrt{x^2+y^2}$ becomes (using $z=\rho\cos\phi$ and $\sqrt{x^2+y^2}=\rho\sin\phi$):
+    \[
+    \rho\cos\phi=\rho\sin\phi
+    \;\;\Longrightarrow\;\;
+    \cos\phi=\sin\phi
+    \;\;\Longrightarrow\;\;
+    \phi=\frac{\pi}{4}.
+    \]
+
+    \item \textbf{Set the bounds.}
+
+    “Above the cone” means $z \ge \sqrt{x^2+y^2}$, i.e. $\phi \le \pi/4$.
+    Hence,
+    \[
+    0\le \theta \le 2\pi,\qquad 0\le \phi \le \frac{\pi}{4},\qquad 0\le \rho \le 2.
+    \]
+
+    \item \textbf{Set up the volume integral.}
+
+    In spherical coordinates, $dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta$, so
+    \[
+    V=\int_{0}^{2\pi}\int_{0}^{\pi/4}\int_{0}^{2}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta.
+    \]
+
+    \item \textbf{Evaluate.}
+
+    \[
+    \int_{0}^{2}\rho^2\,d\rho=\left[\frac{\rho^3}{3}\right]_{0}^{2}=\frac{8}{3},
+    \qquad
+    \int_{0}^{\pi/4}\sin\phi\,d\phi=\left[-\cos\phi\right]_{0}^{\pi/4}=1-\frac{\sqrt2}{2},
+    \]
+    \[
+    \int_{0}^{2\pi} d\theta = 2\pi.
+    \]
+
+    Therefore,
+    \[
+    V = 2\pi\left(1-\frac{\sqrt2}{2}\right)\left(\frac{8}{3}\right)
+      = \frac{8\pi}{3}\,(2-\sqrt2).
+    \]
+\end{enumerate}

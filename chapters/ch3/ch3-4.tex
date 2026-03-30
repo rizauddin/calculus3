@@ -1,0 +1,94 @@
+% !TEX root = ../../main.tex
+\section{Chain Rule}
+\begin{quote}
+``Applying differentiation techniques to composite multivariable functions.''
+\end{quote}
+The Chain Rule for multivariable functions is used when a variable $z$ is a function of $x$ and $y$, which in turn are functions of one or more independent variables like $t, s,$ or $r$.
+
+\subsection*{Case 1: One Independent Variable}
+If $z = f(x, y)$ is differentiable and $x = g(t)$, $y = h(t)$ are differentiable, then $z$ is a function of $t$ and:
+\[ \frac{dz}{dt} = \frac{\partial f}{\partial x} \frac{dx}{dt} + \frac{\partial f}{\partial y} \frac{dy}{dt} \]
+
+\subsection*{Case 2: Two Independent Variables}
+If $z = f(x, y)$, $x = g(s, t)$, and $y = h(s, t)$, then:
+\[ \frac{\partial z}{\partial s} = \frac{\partial z}{\partial x} \frac{\partial x}{\partial s} + \frac{\partial z}{\partial y} \frac{\partial y}{\partial s}, \quad \frac{\partial z}{\partial t} = \frac{\partial z}{\partial x} \frac{\partial x}{\partial t} + \frac{\partial z}{\partial y} \frac{\partial y}{\partial t} \]
+
+\subsection*{Tree Diagrams}
+To remember these formulas, use a tree diagram. Draw branches from $z$ to its intermediate variables ($x, y$) and then to the independent variables ($s, t$). The derivative is the sum of the products of the partial derivatives along each path.
+
+\subsection*{Implicit Partial Differentiation}
+When differentiating an equation such as
+\[
+x^3 + y^3 + z^3 + 6xyz = 1,
+\]
+with respect to $x$, we treat $y$ as constant but regard $z$ as a function of $x$ (that is, $z = z(x,y)$).
+
+Therefore, whenever a term involving $z$ is differentiated with respect to $x$, we must apply the chain rule. For example:
+\[
+\frac{\partial}{\partial x}(z^3)
+=
+3z^2 \frac{\partial z}{\partial x}.
+\]
+
+Similarly,
+\[
+\frac{\partial}{\partial x}(6xyz)
+=
+6yz + 6xy \frac{\partial z}{\partial x} \text{ (product rule)},
+\]
+since $z$ depends on $x$.
+
+This explains why terms involving $\frac{\partial z}{\partial x}$ appear during implicit differentiation.
+
+\subsection*{Example 1: Single Parameter}
+\textbf{Problem:} Let $z = x^2y + 3xy^4$, where $x = e^t$ and $y = \ln t$. Find $\frac{dz}{dt}$ at $t = 1$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Find partial derivatives of $z$:
+    \[ \frac{\partial z}{\partial x} = 2xy + 3y^4, \quad \frac{\partial z}{\partial y} = x^2 + 12xy^3 \]
+    \item Find derivatives of $x$ and $y$:
+    \[ \frac{dx}{dt} = e^t, \quad \frac{dy}{dt} = \frac{1}{t} \]
+    \item Evaluate $x$ and $y$ at $t = 1$:
+    \[ x = e^1 = e, \quad y = \ln 1 = 0 \]
+    \item Apply the Chain Rule:
+    \[ \frac{dz}{dt} = (2xy + 3y^4)e^t + (x^2 + 12xy^3)\frac{1}{t} \]
+    \item Substitute $x = e, y = 0, t = 1$:
+    \[ \frac{dz}{dt} = (0 + 0)e + (e^2 + 0)(1) = e^2 \]
+\end{enumerate}
+
+\subsection*{Example 2: Multiple Parameters}
+\textbf{Problem:} Given $T = \cos \alpha \sin \beta$ where $\alpha = r - s$ and $\beta = r + s$. Find $\frac{\partial T}{\partial r} + \frac{\partial T}{\partial s}$ in terms of $r$ and $s$ only.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Compute intermediate partials:
+    \[ \frac{\partial T}{\partial \alpha} = -\sin \alpha \sin \beta, \quad \frac{\partial T}{\partial \beta} = \cos \alpha \cos \beta \]
+    \item Apply Chain Rule for $r$ and $s$:
+    \[ \frac{\partial T}{\partial r} = \frac{\partial T}{\partial \alpha}(1) + \frac{\partial T}{\partial \beta}(1) = \cos \alpha \cos \beta - \sin \alpha \sin \beta \]
+    \[ \frac{\partial T}{\partial s} = \frac{\partial T}{\partial \alpha}(-1) + \frac{\partial T}{\partial \beta}(1) = \sin \alpha \sin \beta + \cos \alpha \cos \beta \]
+    \item Add the results:
+    \[ \frac{\partial T}{\partial r} + \frac{\partial T}{\partial s} = 2 \cos \alpha \cos \beta \]
+    \item Substitute back $\alpha$ and $\beta$:
+    \[ 2 \cos(r - s) \cos(r + s) \]
+\end{enumerate}
+
+\subsection*{Example 3: Implicit Partial Differentiation}
+\textbf{Problem:} Find $\frac{\partial z}{\partial x}$ if $x^3 + y^3 + z^3 + 6xyz = 1$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Differentiate both sides with respect to $x$, remembering $z$ is a function of $x$:
+    \[ \frac{\partial}{\partial x}(x^3 + y^3 + z^3 + 6xyz) = \frac{\partial}{\partial x}(1) \]
+    \[ 3x^2 + 0 + 3z^2 \frac{\partial z}{\partial x} + 6yz + 6xy \frac{\partial z}{\partial x} = 0 \]
+    \item Group terms with $\frac{\partial z}{\partial x}$:
+    \[ (3z^2 + 6xy) \frac{\partial z}{\partial x} = -(3x^2 + 6yz) \]
+    \item Solve for $\frac{\partial z}{\partial x}$:
+    \[ \frac{\partial z}{\partial x} = -\frac{3x^2 + 6yz}{3z^2 + 6xy} = -\frac{x^2 + 2yz}{z^2 + 2xy} \]
+\end{enumerate}
+
+
+\subsection*{Practice Exercise}
+\textbf{Question:} If $z = f(x - y, y - x)$, show that $\frac{\partial z}{\partial x} + \frac{\partial z}{\partial y} = 0$.
+
+

@@ -1,0 +1,40 @@
+\subsection*{Practice Exercise}
+\textbf{Question:} Evaluate $\iint_D xy^2 \, dA$, where $D$ is enclosed by $x = 0$ and $x = \sqrt{1 - y^2}$.
+\textit{(So $D$ is the right half of the unit disk: $x^2+y^2 \le 1$, $x\ge 0$.)}
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Describe the region:}
+    Since $x=\sqrt{1-y^2}$ implies $x^2+y^2=1$ with $x\ge 0$, we have
+    \[
+    -1 \le y \le 1,\qquad 0 \le x \le \sqrt{1-y^2}.
+    \]
+
+    \item \textbf{Set up the iterated integral:}
+    \[
+    \iint_D xy^2\, dA
+    =
+    \int_{-1}^{1}\int_{0}^{\sqrt{1-y^2}} xy^2 \, dx\, dy.
+    \]
+
+    \item \textbf{Evaluate:}
+    \[
+    \int_{0}^{\sqrt{1-y^2}} xy^2 \, dx
+    =
+    y^2\left[\frac{x^2}{2}\right]_{0}^{\sqrt{1-y^2}}
+    =
+    \frac{1}{2}y^2(1-y^2).
+    \]
+    Hence
+    \[
+    \iint_D xy^2\, dA
+    =
+    \frac{1}{2}\int_{-1}^{1}\left(y^2-y^4\right)dy
+    =
+    \int_{0}^{1}\left(y^2-y^4\right)dy
+    =
+    \left[\frac{y^3}{3}-\frac{y^5}{5}\right]_{0}^{1}
+    =
+    \frac{2}{15}.
+    \]
+\end{enumerate}

@@ -1,0 +1,88 @@
+% !TEX root = ../../main.tex
+\section{Maxima and Minima of Functions of Two Variables}
+\begin{quote}
+``Locating critical points and using the Second Derivative Test to classify them as local maxima, local minima, or saddle points.''
+\end{quote}
+To find the local maximum and minimum values of a function $f(x, y)$, we locate points where the surface has a horizontal tangent plane.
+
+\subsection*{Critical Points}
+A point $(a, b)$ is a \textbf{critical point} of $f$ if:
+\begin{itemize}
+    \item $f_x(a, b) = 0$ and $f_y(a, b) = 0$, or
+    \item One of these partial derivatives does not exist.
+\end{itemize}
+
+\subsection*{The Second Derivatives Test}
+Suppose the second partial derivatives of $f$ are continuous on a disk with center $(a, b)$, and $f_x(a, b) = 0$ and $f_y(a, b) = 0$. Let:
+\[ D = D(a, b) = f_{xx}(a, b)f_{yy}(a, b) - [f_{xy}(a, b)]^2 \]
+\begin{enumerate}
+    \item If $D > 0$ and $f_{xx}(a, b) > 0$, then $f(a, b)$ is a \textbf{local minimum}.
+    \item If $D > 0$ and $f_{xx}(a, b) < 0$, then $f(a, b)$ is a \textbf{local maximum}.
+    \item If $D < 0$, then $f(a, b)$ is a \textbf{saddle point} (neither a max nor a min).
+    \item If $D = 0$, the test is inconclusive.
+\end{enumerate}
+
+
+
+\subsection*{Example 1: Classifying Critical Points}
+\textbf{Problem:} Find the critical points of the function $f(x,y) = 2x^3 + 2y^3 - 9x^2 + 3y^2 - 12y$ and determine whether they are local maximum, local minimum, or saddle points.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Find first partial derivatives:}
+    \[ f_x = 6x^2 - 18x, \quad f_y = 6y^2 + 6y - 12 \]
+    \item \textbf{Set them to zero to find critical points:}
+    \[ 6x(x - 3) = 0 \implies x = 0, 3 \]
+    \[ 6(y^2 + y - 2) = 0 \implies 6(y + 2)(y - 1) = 0 \implies y = -2, 1 \]
+    The critical points are: $(0, -2), (0, 1), (3, -2), (3, 1)$.
+    \item \textbf{Find second partial derivatives:}
+    \[ f_{xx} = 12x - 18, \quad f_{yy} = 12y + 6, \quad f_{xy} = 0 \]
+    \item \textbf{Apply the Second Derivatives Test ($D = f_{xx}f_{yy} - 0$):}
+    \begin{itemize}
+        \item \textbf{At $(0, -2)$:} $f_{xx} = -18, f_{yy} = -18$. $D = (-18)(-18) = 324 > 0$. Since $f_{xx} < 0$, it is a \textbf{local maximum}.
+        \item \textbf{At $(0, 1)$:} $f_{xx} = -18, f_{yy} = 18$. $D = (-18)(18) = -324 < 0$. It is a \textbf{saddle point}.
+        \item \textbf{At $(3, -2)$:} $f_{xx} = 18, f_{yy} = -18$. $D = (18)(-18) = -324 < 0$. It is a \textbf{saddle point}.
+        \item \textbf{At $(3, 1)$:} $f_{xx} = 18, f_{yy} = 18$. $D = (18)(18) = 324 > 0$. Since $f_{xx} > 0$, it is a \textbf{local minimum}.
+    \end{itemize}
+\end{enumerate}
+
+\subsection*{Example 2: An Inconclusive Case ($D=0$)}
+\textbf{Problem:} Find and classify the critical point(s) of $f(x,y)=x^4+y^4$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Find first partial derivatives:}
+    \[
+    f_x = 4x^3, \qquad f_y = 4y^3.
+    \]
+
+    \item \textbf{Set them equal to zero:}
+    \[
+    4x^3=0 \Rightarrow x=0, 
+    \qquad
+    4y^3=0 \Rightarrow y=0.
+    \]
+    So the only critical point is $(0,0)$.
+
+    \item \textbf{Find second partial derivatives:}
+    \[
+    f_{xx}=12x^2,\qquad f_{yy}=12y^2,\qquad f_{xy}=0.
+    \]
+
+    \item \textbf{Compute $D$:}
+    \[
+    D(0,0)=f_{xx}(0,0)f_{yy}(0,0)-(f_{xy}(0,0))^2
+    =0\cdot 0-0=0.
+    \]
+    Therefore the Second Derivative Test is \textbf{inconclusive}.
+
+    \item \textbf{Classify using the definition:}
+    Since $x^4\ge 0$ and $y^4\ge 0$ for all $(x,y)$,
+    \[
+    f(x,y)=x^4+y^4 \ge 0 = f(0,0).
+    \]
+    Hence $(0,0)$ is a \textbf{local minimum} (in fact, a global minimum).
+\end{enumerate}
+
+\subsection*{Practice Exercise}
+\textbf{Question:} Find the critical points of $f(x, y) = x^3 + 48xy + 64y^3$ and classify them.

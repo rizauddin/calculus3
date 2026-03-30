@@ -1,0 +1,58 @@
+\section*{1. Parametric \& Polar Calculus}
+\begin{itemize}
+    \item \textbf{Parametric Slope:} $\displaystyle \frac{dy}{dx} = \frac{dy/dt}{dx/dt}$
+    \item \textbf{Parametric Arc Length:} $\displaystyle L = \int_{a}^{b} \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2} \, dt$
+    \item \textbf{Polar Slope:} $\displaystyle \frac{dy}{dx} = \frac{\frac{dr}{d\theta}\sin \theta + r \cos \theta}{\frac{dr}{d\theta}\cos \theta - r \sin \theta}$
+    \item \textbf{Polar Arc Length:} $\displaystyle L = \int_{\alpha}^{\beta} \sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2} \, d\theta$
+\end{itemize}
+
+\hrule
+\section*{2. Vectors \& 3D Geometry}
+\begin{itemize}
+    \item \textbf{Magnitude:} $|\mathbf{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}$
+    \item \textbf{Dot Product:} $\mathbf{a} \cdot \mathbf{b} = a_1b_1 + a_2b_2 + a_3b_3 = |\mathbf{a}||\mathbf{b}| \cos \theta$
+    \item \textbf{Cross Product:} $\mathbf{a} \times \mathbf{b} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix}$ (Result is a vector orthogonal to both)
+    \item \textbf{Vector Projection:} $\text{proj}_{\mathbf{a}} \mathbf{b} = \left( \frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{a}|^2} \right) \mathbf{a}$
+    \item \textbf{Sphere Equation:} $(x-h)^2 + (y-k)^2 + (z-l)^2 = r^2$
+    \item \textbf{Line Equation:} $x = x_0 + at, \quad y = y_0 + bt, \quad z = z_0 + ct$
+    \item \textbf{Plane Equation:} $a(x-x_0) + b(y-y_0) + c(z-z_0) = 0$ (where $\langle a,b,c \rangle$ is the normal vector)
+\end{itemize}
+
+\hrule
+\section*{3. Partial Derivatives}
+\begin{itemize}
+    \item \textbf{Chain Rule:} $\displaystyle \frac{dz}{dt} = \frac{\partial z}{\partial x}\frac{dx}{dt} + \frac{\partial z}{\partial y}\frac{dy}{dt}$
+    \item \textbf{Tangent Plane:} $z - z_0 = f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)$
+    \item \textbf{Total Differential:} $dz = f_x \, dx + f_y \, dy$
+    \item \textbf{Gradient Vector:} $\nabla f = \langle f_x, f_y, f_z \rangle$
+    \item \textbf{Directional Derivative:} $D_{\mathbf{u}}f = \nabla f \cdot \mathbf{u}$ (Note: $\mathbf{u}$ must be a \textbf{unit vector})
+    \item \textbf{Second Derivatives Test ($D$):} $D = f_{xx}f_{yy} - (f_{xy})^2$
+    \begin{itemize}
+        \item $D > 0, f_{xx} > 0 \implies$ Local Minimum
+        \item $D > 0, f_{xx} < 0 \implies$ Local Maximum
+        \item $D < 0 \implies$ Saddle Point
+    \end{itemize}
+\end{itemize}
+
+\hrule
+\section*{4. Multiple Integrals \& Coordinate Systems}
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Coordinate System} & \textbf{Conversions} & \textbf{Volume Element ($dV$)} \\ \midrule
+\textbf{Polar (2D)} & $x=r\cos\theta, y=r\sin\theta$ & $dA = r \, dr \, d\theta$ \\
+\textbf{Cylindrical (3D)} & $x=r\cos\theta, y=r\sin\theta, z=z$ & $dV = r \, dz \, dr \, d\theta$ \\
+\textbf{Spherical (3D)} & $x=\rho\sin\phi\cos\theta, y=\rho\sin\phi\sin\theta, z=\rho\cos\phi$ & $dV = \rho^2 \sin \phi \, d\rho \, d\phi \, d\theta$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\hrule
+\section*{5. Common Quadric Surfaces}
+\begin{itemize}
+    \item \textbf{Ellipsoid:} $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$
+    \item \textbf{Elliptic Paraboloid:} $\frac{z}{c} = \frac{x^2}{a^2} + \frac{y^2}{b^2}$
+    \item \textbf{Cone:} $\frac{z^2}{c^2} = \frac{x^2}{a^2} + \frac{y^2}{b^2}$
+    \item \textbf{Hyperboloid (1 sheet):} $\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1$
+    \item \textbf{Hyperboloid (2 sheets):} $-\frac{x^2}{a^2} - \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$
+\end{itemize}

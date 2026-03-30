@@ -1,0 +1,41 @@
+\subsection*{Practice Exercise}
+\textbf{Question:} Evaluate $\iiint_E z \, dV$, where $E$ is the region bounded by the planes
+$x=0, y=0, z=0,$ and $x+y+z=1$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Describe the region:}
+    The plane $x+y+z=1$ in the first octant gives
+    \[
+    0 \le z \le 1-x-y,\quad 0 \le y \le 1-x,\quad 0 \le x \le 1.
+    \]
+
+    \item \textbf{Set up the integral:}
+    \[
+    \iiint_E z\,dV
+    = \int_{0}^{1}\int_{0}^{1-x}\int_{0}^{1-x-y} z \, dz\, dy\, dx.
+    \]
+
+    \item \textbf{Integrate with respect to $z$:}
+    \[
+    \int_{0}^{1-x-y} z\,dz
+    = \left[\frac{1}{2}z^2\right]_{0}^{1-x-y}
+    = \frac{1}{2}(1-x-y)^2.
+    \]
+
+    \item \textbf{Integrate with respect to $y$:}
+    \[
+    \int_{0}^{1-x} \frac{1}{2}(1-x-y)^2 \, dy
+    = \frac{1}{2}\left[\frac{(1-x-y)^3}{-3}\right]_{0}^{1-x}
+    = \frac{(1-x)^3}{6}.
+    \]
+
+    \item \textbf{Integrate with respect to $x$:}
+    \[
+    \int_{0}^{1} \frac{(1-x)^3}{6}\,dx
+    = \frac{1}{6}\left[\frac{(1-x)^4}{-4}\right]_{0}^{1}
+    = \frac{1}{24}.
+    \]
+
+    \item \textbf{Final Answer:} $\displaystyle \iiint_E z\,dV = \frac{1}{24}$.
+\end{enumerate}

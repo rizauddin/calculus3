@@ -1,0 +1,79 @@
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Find the first partial derivatives:}
+    \[
+    f_x = 3x^2 + 48y, 
+    \qquad 
+    f_y = 48x + 192y^2.
+    \]
+
+    \item \textbf{Set them equal to zero:}
+    \[
+    3x^2 + 48y = 0 \quad \Rightarrow \quad x^2 = -16y,
+    \]
+    \[
+    48x + 192y^2 = 0 \quad \Rightarrow \quad x = -4y^2.
+    \]
+
+    Substitute $x = -4y^2$ into $x^2 = -16y$:
+    \[
+    (-4y^2)^2 = -16y
+    \]
+    \[
+    16y^4 = -16y
+    \]
+    \[
+    y^4 + y = 0
+    \]
+    \[
+    y(y^3 + 1) = 0.
+    \]
+
+    Hence $y = 0$ or $y = -1$.
+
+    \begin{itemize}
+        \item If $y=0$, then $x = -4(0)^2 = 0$.
+        \item If $y=-1$, then $x = -4(-1)^2 = -4$.
+    \end{itemize}
+
+    Therefore, the critical points are
+    \[
+    (0,0) \quad \text{and} \quad (-4,-1).
+    \]
+
+    \item \textbf{Find the second partial derivatives:}
+    \[
+    f_{xx} = 6x, 
+    \qquad 
+    f_{yy} = 384y, 
+    \qquad 
+    f_{xy} = 48.
+    \]
+
+    \item \textbf{Apply the Second Derivative Test:}
+
+    The discriminant is
+    \[
+    D = f_{xx}f_{yy} - (f_{xy})^2.
+    \]
+
+    \begin{itemize}
+        \item \textbf{At $(0,0)$:}
+        \[
+        f_{xx}=0, \quad f_{yy}=0.
+        \]
+        \[
+        D = 0(0) - 48^2 = -2304 < 0.
+        \]
+        Therefore, $(0,0)$ is a \textbf{saddle point}.
+
+        \item \textbf{At $(-4,-1)$:}
+        \[
+        f_{xx}=-24, \quad f_{yy}=-384.
+        \]
+        \[
+        D=(-24)(-384)-48^2 = 9216 - 2304 = 6912 > 0.
+        \]
+        Since $D>0$ and $f_{xx}<0$, the point $(-4,-1)$ is a \textbf{local maximum}.
+    \end{itemize}
+\end{enumerate}

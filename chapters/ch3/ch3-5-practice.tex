@@ -1,0 +1,73 @@
+\textbf{Solution:}
+\begin{enumerate}
+    \item Define the function:
+    \[
+    T(x,y,z) = \frac{100}{x^2+y^2+z^2}.
+    \]
+
+    \item Compute partial derivatives:
+    \[
+    T_x = -100 \frac{2x}{(x^2+y^2+z^2)^2},
+    \quad
+    T_y = -100 \frac{2y}{(x^2+y^2+z^2)^2},
+    \quad
+    T_z = -100 \frac{2z}{(x^2+y^2+z^2)^2}.
+    \]
+
+    \item Evaluate at $(3,1,3)$:
+
+    First compute
+    \[
+    x^2+y^2+z^2 = 9+1+9=19.
+    \]
+
+    Hence
+    \[
+    T_x = -\frac{600}{19^2},
+    \quad
+    T_y = -\frac{200}{19^2},
+    \quad
+    T_z = -\frac{600}{19^2}.
+    \]
+
+    Since $19^2=361$,
+    \[
+    T_x = -\frac{600}{361},
+    \quad
+    T_y = -\frac{200}{361},
+    \quad
+    T_z = -\frac{600}{361}.
+    \]
+
+    \item Compute the differential:
+
+    \[
+    dT = T_x\,dx + T_y\,dy + T_z\,dz.
+    \]
+
+    Substitute $dx=0.01$, $dy=-0.02$, $dz=0.01$:
+
+    \[
+    dT =
+    -\frac{600}{361}(0.01)
+    -\frac{200}{361}(-0.02)
+    -\frac{600}{361}(0.01).
+    \]
+
+    \[
+    dT =
+    -\frac{6}{361}
+    +\frac{4}{361}
+    -\frac{6}{361}
+    =
+    -\frac{8}{361}.
+    \]
+
+    \item Numerical value:
+    \[
+    dT \approx -0.022.
+    \]
+
+    \textbf{Conclusion:}
+    The temperature decreases by approximately $0.022$ units.
+\end{enumerate}

@@ -1,0 +1,113 @@
+% !TEX root = ../../main.tex
+\section{Directional Derivatives}
+\begin{quote}
+``Finding the rate of change of a function in the direction of an arbitrary unit vector $\vec{u}$ and understanding the gradient vector.''
+\end{quote}
+While partial derivatives $f_x$ and $f_y$ give the rate of change in the $x$ and $y$ directions, the \textbf{directional derivative} gives the rate of change of $f$ in the direction of any unit vector $\mathbf{u} = \langle a, b \rangle$.
+
+\subsection*{Definition and Gradient Vector}
+If $f$ is a differentiable function, the directional derivative in the direction of $\mathbf{u}$ is:
+\[ D_{\mathbf{u}}f(x, y) = f_x(x, y)a + f_y(x, y)b \]
+This is more efficiently calculated using the \textbf{gradient vector}, denoted by $\nabla f$ or $\text{grad } f$:
+\begin{itemize}
+    \item \textbf{Gradient (2D):} $\nabla f(x, y) = \langle f_x, f_y \rangle = f_x \mathbf{i} + f_y \mathbf{j}$
+    \item \textbf{Directional Derivative Formula:} $D_{\mathbf{u}}f = \nabla f \cdot \mathbf{u}$
+\end{itemize}
+
+\subsection*{Key Properties of the Gradient}
+\begin{itemize}
+    \item The maximum value of the directional derivative is $|\nabla f(x)|$, and it occurs when $\mathbf{u}$ has the same direction as the gradient vector.
+    \item $\nabla f(x_0, y_0)$ is \textbf{perpendicular} to the level curve $f(x, y) = k$ at the point $(x_0, y_0)$.
+\end{itemize}
+
+\subsection*{Example 1: Calculating a Directional Derivative}
+\textbf{Problem:} Find the directional derivative of $f(x, y, z) = x \sin(yz)$ at the point $(1, 3, 0)$ in the direction of $\mathbf{v} = \mathbf{i} + 2\mathbf{j} + \mathbf{k}$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Find the gradient vector $\nabla f$:}
+    \[ f_x = \sin(yz), \quad f_y = xz \cos(yz), \quad f_z = xy \cos(yz) \]
+    At $(1, 3, 0)$:
+    \[ \nabla f(1, 3, 0) = \langle \sin(0), (1)(0)\cos(0), (1)(3)\cos(0) \rangle = \langle 0, 0, 3 \rangle \]
+    \item \textbf{Find the unit vector $\mathbf{u}$:}
+    Magnitude $|\mathbf{v}| = \sqrt{1^2 + 2^2 + 1^2} = \sqrt{6}$.
+    \[ \mathbf{u} = \frac{\mathbf{v}}{|\mathbf{v}|} = \langle \frac{1}{\sqrt{6}}, \frac{2}{\sqrt{6}}, \frac{1}{\sqrt{6}} \rangle \]
+    \item \textbf{Compute $D_{\mathbf{u}}f$:}
+    \[ D_{\mathbf{u}}f = \nabla f \cdot \mathbf{u} = (0)\left(\frac{1}{\sqrt{6}}\right) + (0)\left(\frac{2}{\sqrt{6}}\right) + (3)\left(\frac{1}{\sqrt{6}}\right) = \frac{3}{\sqrt{6}} \]
+\end{enumerate}
+
+\subsection*{Example 2: Maximum Rate of Change}
+\textbf{Problem:} Find the maximum rate of change of $f(x, y) = x^2 e^y$ at the point $(2, 0)$ and the direction in which it occurs.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Find the gradient:}
+    \[ \nabla f = \langle 2xe^y, x^2e^y \rangle \]
+    \item \textbf{Evaluate at $(2, 0)$:}
+    \[ \nabla f(2, 0) = \langle 2(2)e^0, 2^2e^0 \rangle = \langle 4, 4 \rangle \]
+    \item \textbf{Direction:} The maximum rate occurs in the direction of the gradient $\langle 4, 4 \rangle$, or normalized as $\mathbf{u} = \langle \frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}} \rangle$.
+    \item \textbf{Maximum Rate:} The magnitude of the gradient:
+    \[ |\nabla f(2, 0)| = \sqrt{4^2 + 4^2} = \sqrt{32} = 4\sqrt{2} \]
+\end{enumerate}
+
+\subsection*{Example 3: Zero Directional Derivative and Level Curves}
+
+\textbf{Problem:}  
+Let $f(x,y)=x^2+y^2$.  
+Find a direction at the point $(1,2)$ in which the directional derivative is zero.  
+Explain the geometric meaning of your result.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Find the gradient:}
+    \[
+    \nabla f = \langle 2x, 2y \rangle.
+    \]
+    At $(1,2)$:
+    \[
+    \nabla f(1,2)=\langle 2,4\rangle.
+    \]
+
+    \item \textbf{Find a perpendicular direction:}  
+    A vector perpendicular to $\langle 2,4\rangle$ satisfies
+    \[
+    \langle 2,4\rangle \cdot \langle a,b\rangle=0.
+    \]
+    One such vector is $\langle -4,2\rangle$.
+
+    \item \textbf{Normalize the vector:}
+    \[
+    |\langle -4,2\rangle|=\sqrt{16+4}=\sqrt{20}=2\sqrt{5}.
+    \]
+    \[
+    \mathbf{u}=
+    \left\langle
+    -\frac{2}{\sqrt{5}},
+    \frac{1}{\sqrt{5}}
+    \right\rangle.
+    \]
+
+    \item \textbf{Compute the directional derivative:}
+    \[
+    D_{\mathbf{u}}f
+    =
+    \nabla f \cdot \mathbf{u}
+    =
+    \langle 2,4\rangle \cdot
+    \left\langle
+    -\frac{2}{\sqrt{5}},
+    \frac{1}{\sqrt{5}}
+    \right\rangle
+    =
+    0.
+    \]
+
+    \item \textbf{Geometric Meaning:}  
+    The directional derivative is zero because the chosen direction is perpendicular to the gradient.  
+    Since $\nabla f$ is perpendicular to the level curve $x^2+y^2=5$ at $(1,2)$,  
+    moving along this direction does not change the function value.  
+    Therefore, the function remains constant along the level curve.
+\end{enumerate}
+
+\subsection*{Practice Exercise}
+\textbf{Question:} Find the directional derivative of $\displaystyle f(x, y, z) = \sin(\frac{z}{3}) + y^2 \ln(-x + 2y) - e^{5z}$ at point $R(1, 1, 0)$ in the direction of $\mathbf{v} = \langle 4, -2, 4 \rangle$.

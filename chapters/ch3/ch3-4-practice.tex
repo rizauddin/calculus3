@@ -1,0 +1,57 @@
+\textbf{Solution:}
+\begin{enumerate}
+    \item Let
+    \[
+    u = x - y, \qquad v = y - x.
+    \]
+    Then $z = f(u,v)$.
+
+    \item Compute the partial derivatives of $u$ and $v$:
+    \[
+    \frac{\partial u}{\partial x} = 1, 
+    \quad
+    \frac{\partial u}{\partial y} = -1,
+    \]
+    \[
+    \frac{\partial v}{\partial x} = -1,
+    \quad
+    \frac{\partial v}{\partial y} = 1.
+    \]
+
+    \item Apply the Chain Rule:
+
+    \[
+    \frac{\partial z}{\partial x}
+    =
+    \frac{\partial f}{\partial u}\frac{\partial u}{\partial x}
+    +
+    \frac{\partial f}{\partial v}\frac{\partial v}{\partial x}
+    =
+    f_u(1) + f_v(-1)
+    =
+    f_u - f_v.
+    \]
+
+    \[
+    \frac{\partial z}{\partial y}
+    =
+    \frac{\partial f}{\partial u}\frac{\partial u}{\partial y}
+    +
+    \frac{\partial f}{\partial v}\frac{\partial v}{\partial y}
+    =
+    f_u(-1) + f_v(1)
+    =
+    -f_u + f_v.
+    \]
+
+    \item Add the results:
+    \[
+    \frac{\partial z}{\partial x}
+    +
+    \frac{\partial z}{\partial y}
+    =
+    (f_u - f_v) + (-f_u + f_v)
+    =
+    0.
+    \]
+\end{enumerate}

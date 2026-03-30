@@ -1,0 +1,68 @@
+% !TEX root = ../../main.tex
+\section{Dot Products; Projections}
+\begin{quote}
+``Calculating the angle between two vectors and finding the scalar and vector projection of one vector onto another.''
+\end{quote}
+\subsection*{The Dot Product}
+For vectors $\vec{a} = \langle a_1, a_2, a_3 \rangle$ and $\vec{b} = \langle b_1, b_2, b_3 \rangle$, the dot product is defined as:
+\[ \vec{a} \cdot \vec{b} = a_1b_1 + a_2b_2 + a_3b_3 \]
+Alternatively, using the angle $\theta$ between the vectors:
+\[ \vec{a} \cdot \vec{b} = |\vec{a}||\vec{b}| \cos \theta \]
+
+\subsection*{Projections}
+\begin{itemize}
+    \item \textbf{Scalar Projection of $\vec{b}$ onto $\vec{a}$:} 
+    \[ \text{comp}_{\vec{a}} \vec{b} = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}|} \]
+    \item \textbf{Vector Projection of $\vec{b}$ onto $\vec{a}$:} 
+    \[ \text{proj}_{\vec{a}} \vec{b} = \left( \frac{\vec{a} \cdot \vec{b}}{|\vec{a}|^2} \right) \vec{a} \]
+\end{itemize}
+
+\subsection*{Example 1: Finding the Angle Between Vectors}
+\textbf{Problem:} Given vectors $\vec{u} = 2\hat{i} + \hat{j}$ and $\vec{v} = 2\hat{i} - \hat{j} + \hat{k}$, are they perpendicular? If not, find the angle between them.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Find $\vec{u} \cdot \vec{v}$:
+    \[ \vec{u} \cdot \vec{v} = (2)(2) + (1)(-1) + (0)(1) = 4 - 1 + 0 = 3 \]
+    Since $\vec{u} \cdot \vec{v} \neq 0$, the vectors are \textbf{not perpendicular}.
+    \item Find magnitudes:
+    \[ |\vec{u}| = \sqrt{2^2 + 1^2} = \sqrt{5} \]
+    \[ |\vec{v}| = \sqrt{2^2 + (-1)^2 + 1^2} = \sqrt{6} \]
+    \item Calculate $\theta$:
+    \[ \cos \theta = \frac{\vec{u} \cdot \vec{v}}{|\vec{u}||\vec{v}|} = \frac{3}{\sqrt{5}\sqrt{6}} = \frac{3}{\sqrt{30}} \]
+    \[ \theta = \cos^{-1}\left(\frac{3}{\sqrt{30}}\right)  \approx 0.991 \text{ rad}.\]
+\end{enumerate}
+
+\subsection*{Example 2: Vector Projection}
+\textbf{Problem:} Suppose $A(2, -2, 4)$, $B(0, -1, 1)$, and $C(0, 3, 4)$ are points in space. Find the projection of $\overrightarrow{AB}$ onto $\overrightarrow{BC}$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Find vectors $\overrightarrow{AB}$ and $\overrightarrow{BC}$:
+    \[ \overrightarrow{AB} = \langle 0-2, -1-(-2), 1-4 \rangle = \langle -2, 1, -3 \rangle \]
+    \[ \overrightarrow{BC} = \langle 0-0, 3-(-1), 4-1 \rangle = \langle 0, 4, 3 \rangle \]
+    \item Calculate $\overrightarrow{AB} \cdot \overrightarrow{BC}$:
+    \[ \overrightarrow{AB} \cdot \overrightarrow{BC} = (-2)(0) + (1)(4) + (-3)(3) = 0 + 4 - 9 = -5 \]
+    \item Find magnitude $|\overrightarrow{BC}|^2$:
+    \[ |\overrightarrow{BC}|^2 = 0^2 + 4^2 + 3^2 = 25 \]
+    \item \textbf{Vector Projection:}
+\[
+\text{proj}_{\overrightarrow{BC}} \overrightarrow{AB}
+= \left( \frac{\overrightarrow{AB} \cdot \overrightarrow{BC}}{|\overrightarrow{BC}|^2} \right)\overrightarrow{BC}
+= \left( \frac{-5}{25} \right)\langle 0, 4, 3 \rangle
+= -\frac{1}{5}\langle 0, 4, 3 \rangle
+= \left\langle 0, -\frac{4}{5}, -\frac{3}{5} \right\rangle.
+\]
+
+\item \textbf{Scalar Projection (optional):}
+\[
+\text{comp}_{\overrightarrow{BC}} \overrightarrow{AB}
+= \frac{\overrightarrow{AB}\cdot\overrightarrow{BC}}{|\overrightarrow{BC}|}
+= \frac{-5}{5} = -1.
+\]
+\end{enumerate}
+
+
+
+\subsection*{Practice Exercise}
+\textbf{Question:} Let $\vec{u} = \langle 2, 4, 2 \rangle$ and $\vec{v} = \langle 3, 4, -2 \rangle$. Find the scalar projection of $\vec{u}$ onto $\vec{v}$.

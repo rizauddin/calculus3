@@ -1,0 +1,49 @@
+\subsection*{Practice Exercise}
+\textbf{Question:} Determine the value of $\alpha$ such that the vectors 
+$\mathbf{u} = 3\mathbf{i} + \mathbf{j} - 5\mathbf{k}$, 
+$\mathbf{v} = 4\mathbf{i} - 2\mathbf{j} + \alpha\mathbf{k}$, 
+and $\mathbf{w} = \mathbf{i} + 2\mathbf{j} - 3\mathbf{k}$ are coplanar. 
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item The scalar triple product 
+    \[
+    \mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})
+    \]
+    represents the signed volume of the parallelepiped formed by the three vectors.  
+    The vectors are \textbf{coplanar} if and only if this volume is zero.
+
+    \item Compute $\mathbf{v} \times \mathbf{w}$:
+    \[
+    \mathbf{v} \times \mathbf{w}
+    =
+    \begin{vmatrix}
+    \mathbf{i} & \mathbf{j} & \mathbf{k} \\
+    4 & -2 & \alpha \\
+    1 & 2 & -3
+    \end{vmatrix}
+    =
+    \langle 6-2\alpha,\; 12+\alpha,\; 10 \rangle.
+    \]
+
+    \item Compute the scalar triple product:
+    \[
+    \mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})
+    =
+    \langle 3, 1, -5 \rangle
+    \cdot
+    \langle 6-2\alpha,\; 12+\alpha,\; 10 \rangle
+    \]
+    \[
+    = 3(6-2\alpha) + (12+\alpha) - 5(10)
+    = -20 - 5\alpha.
+    \]
+
+    \item Set equal to zero:
+    \[
+    -20 - 5\alpha = 0
+    \]
+    \[
+    \alpha = -4.
+    \]
+\end{enumerate}

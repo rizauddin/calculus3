@@ -1,0 +1,56 @@
+\subsection*{Workbook Practice Task}
+\textbf{Question:} Find the exact length of the parametric curve $x = e^t \cos t$, $y = e^t \sin t$ for $0 \leq t \leq 1$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Compute derivatives:
+    \[
+    \frac{dx}{dt} = e^t(\cos t - \sin t),
+    \qquad
+    \frac{dy}{dt} = e^t(\sin t + \cos t).
+    \]
+    \item Compute the speed:
+    \[
+    \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}
+    = \sqrt{e^{2t}\left[(\cos t-\sin t)^2 + (\sin t+\cos t)^2\right]}
+    = \sqrt{2}\,e^t.
+    \]
+    \item Arc length:
+    \[
+    L = \int_0^1 \sqrt{2}\,e^t\,dt
+    = \sqrt{2}\,[e^t]_0^1
+    = \sqrt{2}(e-1).
+    \]
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    axis equal image,
+    width=0.65\linewidth,
+    xmin=-3, xmax=3,
+    ymin=-1, ymax=3,
+    ticks=none,
+    clip=true,
+    xlabel={$x$},
+    ylabel={$y$},
+]
+
+% Spiral curve for 0 <= t <= 1
+\addplot[very thick, domain=0:1, samples=300]
+    ({exp(x)*cos(deg(x))},{exp(x)*sin(deg(x))});
+
+% Start point (t=0)
+\addplot[only marks, mark=*] coordinates {(1,0)};
+\node[anchor=south] at (axis cs:1,0) {$t=0$};
+
+% End point (t=1)
+\addplot[only marks, mark=*] 
+    coordinates ({exp(1)*cos(deg(1))},{exp(1)*sin(deg(1))});
+\node[anchor=west] 
+    at (axis cs:{exp(1)*cos(deg(1))},{exp(1)*sin(deg(1))}) {$t=1$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}

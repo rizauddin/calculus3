@@ -1,0 +1,93 @@
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Set up the iterated integral:}
+    \[
+    \iint_R \frac{x}{x^2+y^2}\, dA
+    =
+    \int_1^2 \int_0^1 \frac{x}{x^2+y^2}\, dy\, dx.
+    \]
+
+    \item \textbf{Integrate with respect to $y$:}
+
+    Treat $x$ as constant.  
+    Let $u = x^2 + y^2$, so $du = 2y\, dy$ — not helpful directly.
+
+    Instead, recall:
+    \[
+    \int \frac{1}{x^2 + y^2}\, dy
+    =
+    \frac{1}{x}\tan^{-1}\!\left(\frac{y}{x}\right).
+    \]
+
+    Therefore,
+    \[
+    \int_0^1 \frac{x}{x^2+y^2}\, dy
+    =
+    x \cdot \frac{1}{x}
+    \tan^{-1}\!\left(\frac{y}{x}\right)\Bigg|_0^1
+    =
+    \tan^{-1}\!\left(\frac{1}{x}\right).
+    \]
+
+    \item \textbf{Integrate with respect to $x$:}
+
+    \[
+    \int_1^2 \tan^{-1}\!\left(\frac{1}{x}\right) dx.
+    \]
+
+    Use the identity:
+    \[
+    \tan^{-1}\!\left(\frac{1}{x}\right)
+    =
+    \frac{\pi}{2} - \tan^{-1}(x)
+    \quad (x>0).
+    \]
+
+    So the integral becomes
+    \[
+    \int_1^2 \left(\frac{\pi}{2} - \tan^{-1}(x)\right) dx.
+    \]
+
+    \item \textbf{Evaluate:}
+
+    \[
+    =
+    \frac{\pi}{2}(2-1)
+    -
+    \int_1^2 \tan^{-1}(x)\, dx.
+    \]
+
+    Recall:
+    \[
+    \int \tan^{-1}(x)\, dx
+    =
+    x\tan^{-1}(x) - \frac{1}{2}\ln(1+x^2).
+    \]
+
+    Evaluate from 1 to 2:
+
+    \[
+    \int_1^2 \tan^{-1}(x)\, dx
+    =
+    \left[
+    x\tan^{-1}(x)
+    - \frac{1}{2}\ln(1+x^2)
+    \right]_1^2.
+    \]
+
+    \item \textbf{Final Answer:}
+
+    \[
+    \iint_R \frac{x}{x^2+y^2}\, dA
+    =
+    \frac{\pi}{2}
+    -
+    \left(
+    2\tan^{-1}(2)
+    - \frac{1}{2}\ln 5
+    -
+    \tan^{-1}(1)
+    + \frac{1}{2}\ln 2
+    \right).
+    \]
+\end{enumerate}

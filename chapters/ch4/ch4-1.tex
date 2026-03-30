@@ -1,0 +1,47 @@
+% !TEX root = ../../main.tex
+\section{Double Integrals in Rectangular Coordinates}
+\begin{quote}
+``Evaluating integrals over rectangular regions defined by $[a, b] \times [c, d]$.''
+\end{quote}
+The double integral of a function $f(x, y)$ over a rectangular region $R = [a, b] \times [c, d]$ represents the volume of the solid that lies above $R$ and below the surface $z = f(x, y)$.
+
+\subsection*{Iterated Integrals and Fubini's Theorem}
+To evaluate a double integral over a rectangle, we use iterated integrals. Fubini's Theorem states that the order of integration does not matter for continuous functions:
+\[ \iint_R f(x, y) \, dA = \int_a^b \int_c^d f(x, y) \, dy \, dx = \int_c^d \int_a^b f(x, y) \, dx \, dy \]
+
+\subsection*{Geometric Interpretation}
+If $f(x, y) \geq 0$, the double integral $\iint_R f(x, y) \, dA$ is the volume $V$ of the solid that lies above the rectangle $R$ and below the surface $z = f(x, y)$.
+
+
+
+\subsection*{Example 1: Evaluating an Iterated Integral}
+\textbf{Problem:} Evaluate the iterated integral $\int_1^3 \int_0^1 (1 + 4xy) \, dx \, dy$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Integrate with respect to $x$ (inner integral):}
+    Treat $y$ as a constant:
+    \[ \int_0^1 (1 + 4xy) \, dx = [x + 2x^2y]_0^1 = (1 + 2(1)^2y) - (0 + 0) = 1 + 2y \]
+    \item \textbf{Integrate the result with respect to $y$ (outer integral):}
+    \[ \int_1^3 (1 + 2y) \, dy = [y + y^2]_1^3 \]
+    \[ = (3 + 3^2) - (1 + 1^2) = (3 + 9) - (1 + 1) = 12 - 2 = 10 \]
+\end{enumerate}
+
+\subsection*{Example 2: Calculating Volume Over a Rectangle}
+\textbf{Problem:} Find the volume of the solid that lies under the plane $z = 4 - x - y$ and above the rectangle $R = [0, 1] \times [0, 2]$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Set up the double integral:}
+    \[ V = \iint_R (4 - x - y) \, dA = \int_0^1 \int_0^2 (4 - x - y) \, dy \, dx \]
+    \item \textbf{Evaluate the inner integral (with respect to $y$):}
+    \[ \int_0^2 (4 - x - y) \, dy = [4y - xy - \frac{1}{2}y^2]_0^2 \]
+    \[ = (8 - 2x - 2) - 0 = 6 - 2x \]
+    \item \textbf{Evaluate the outer integral (with respect to $x$):}
+    \[ \int_0^1 (6 - 2x) \, dx = [6x - x^2]_0^1 \]
+    \[ = (6 - 1) - 0 = 5 \]
+    \item \textbf{Final Answer:} The volume is \textbf{5 cubic units}.
+\end{enumerate}
+
+\subsection*{Practice Exercise}
+\textbf{Question:} Calculate the double integral $\iint_R \frac{x}{x^2 + y^2} \, dA$, where $R = [1, 2] \times [0, 1]$.

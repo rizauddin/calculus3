@@ -1,0 +1,40 @@
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Partial derivative with respect to $x$:}
+    \[
+    f_x(x,y)
+    = \frac{\partial}{\partial x}
+      \left(e^x\sin y + x^2\cos(xy)\right).
+    \]
+
+    Treating $y$ as constant:
+    \[
+    f_x = e^x\sin y
+    + 2x\cos(xy)
+    + x^2\left(-\sin(xy)\right)\cdot y.
+    \]
+
+    \[
+    f_x = e^x\sin y
+    + 2x\cos(xy)
+    - x^2 y \sin(xy).
+    \]
+
+    \item \textbf{Partial derivative with respect to $y$:}
+    \[
+    f_y(x,y)
+    = \frac{\partial}{\partial y}
+      \left(e^x\sin y + x^2\cos(xy)\right).
+    \]
+
+    Treating $x$ as constant:
+    \[
+    f_y = e^x\cos y
+    + x^2\left(-\sin(xy)\right)\cdot x.
+    \]
+
+    \[
+    f_y = e^x\cos y
+    - x^3 \sin(xy).
+    \]
+\end{enumerate}

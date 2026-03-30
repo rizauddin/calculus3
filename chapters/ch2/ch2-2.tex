@@ -1,0 +1,93 @@
+% !TEX root = ../../main.tex
+\section{Vectors}
+\begin{quote}
+``Understanding component form, magnitude, direction, and the properties of unit vectors.''
+\end{quote}
+A vector is a quantity that has both magnitude and direction. In our 3D coordinate system, we represent a vector $\vec{a}$ in component form as $\langle a_1, a_2, a_3 \rangle$.
+
+\subsection*{Component Form and Magnitude}
+Given two points $A(x_1, y_1, z_1)$ and $B(x_2, y_2, z_2)$, the vector $\overrightarrow{AB}$ is defined as:
+\[ \overrightarrow{AB} = \langle x_2 - x_1, y_2 - y_1, z_2 - z_1 \rangle \]
+The \textbf{magnitude} (length) of vector $\vec{a} = \langle a_1, a_2, a_3 \rangle$ is:
+\[ |\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2} \]
+
+\subsection*{Standard Basis Vectors}
+Any vector can be expressed in terms of the standard unit basis vectors $\hat{\imath}, \hat{\jmath},$ and $\hat{k}$:
+\begin{itemize}
+    \item $\hat{\imath} = \langle 1, 0, 0 \rangle$
+    \item $\hat{\jmath} = \langle 0, 1, 0 \rangle$
+    \item $\hat{k} = \langle 0, 0, 1 \rangle$
+\end{itemize}
+Thus, $\vec{a} = \langle a_1, a_2, a_3 \rangle = a_1\hat{\imath} + a_2\hat{\jmath} + a_3\hat{k}$.
+
+\subsection*{Vector Operations}
+For vectors $\vec{a} = \langle a_1, a_2, a_3 \rangle$ and $\vec{b} = \langle b_1, b_2, b_3 \rangle$, and scalar $c$:
+\begin{itemize}
+    \item \textbf{Addition:} $\vec{a} + \vec{b} = \langle a_1 + b_1, a_2 + b_2, a_3 + b_3 \rangle$
+    \item \textbf{Scalar Multiplication:} $c\vec{a} = \langle ca_1, ca_2, ca_3 \rangle$
+    \item \textbf{Unit Vector:} A vector with length 1 in the direction of $\vec{a}$ is $\hat{u} = \frac{\vec{a}}{|\vec{a}|}$.
+\end{itemize}
+
+\subsection*{Example 1: Finding Components and Magnitude}
+\textbf{Problem:} Find the component form and magnitude of the vector $\vec{v}$ with initial point $P(2, -3, 4)$ and terminal point $Q(-2, 1, 1)$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Component Form:}
+    \[ \vec{v} = \langle -2 - 2, 1 - (-3), 1 - 4 \rangle = \langle -4, 4, -3 \rangle \]
+    \item \textbf{Magnitude:}
+    \[ |\vec{v}| = \sqrt{(-4)^2 + 4^2 + (-3)^2} = \sqrt{16 + 16 + 9} = \sqrt{41} \]
+\end{enumerate}
+
+\subsection*{Example 2: Unit Vectors and Orthogonality}
+\textbf{Problem:} Let $\vec{v} = 3\hat{\imath} - 2\hat{\jmath}$ in $\mathbb{R}^2$. Find two unit vectors that are orthogonal to $\vec{v}$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Write $\vec{v}$ in component form:
+    \[
+    \vec{v} = \langle 3, -2 \rangle.
+    \]
+
+    \item A vector orthogonal to $\langle a, b \rangle$ is $\langle -b, a \rangle$ since
+    \[
+    \langle a, b \rangle \cdot \langle -b, a \rangle
+    = -ab + ab = 0.
+    \]
+
+    \item Thus,
+    \[
+    \vec{v}_1 = \langle 2, 3 \rangle.
+    \]
+
+    \item Its magnitude is
+    \[
+    |\vec{v}_1| = \sqrt{2^2 + 3^2} = \sqrt{13}.
+    \]
+
+    \item The required unit vectors are
+    \[
+    \hat{u}_1 = \frac{1}{\sqrt{13}}\langle 2, 3 \rangle,
+    \qquad
+    \hat{u}_2 = -\frac{1}{\sqrt{13}}\langle 2, 3 \rangle.
+    \]
+\end{enumerate}
+
+\subsection*{Practice Exercise}
+
+\textbf{Question 1:}  
+Let $A(1, -2, 3)$ and $B(4, 0, -1)$.
+
+\begin{enumerate}
+    \item Find the vector $\overrightarrow{AB}$ in component form.
+    \item Find the magnitude of $\overrightarrow{AB}$.
+    \item Find a unit vector in the direction of $\overrightarrow{AB}$.
+\end{enumerate}
+
+\noindent\textbf{Question 2:}  
+Let $\vec{a} = \langle 2, -1 \rangle$ in $\mathbb{R}^2$.
+
+\begin{enumerate}
+    \item Find a vector orthogonal to $\vec{a}$.
+    \item Find two unit vectors orthogonal to $\vec{a}$.
+\end{enumerate}

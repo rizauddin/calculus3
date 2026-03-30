@@ -1,0 +1,52 @@
+% !TEX root = ../../main.tex
+\section{Triple Integrals in Rectangular Coordinates}
+\begin{quote}
+``Calculating volumes and triple integrals within 3D rectangular boxes in $(x, y, z)$.''
+\end{quote}
+Just as double integrals are used to integrate over two-dimensional regions, triple integrals are used to integrate a function $f(x, y, z)$ over a three-dimensional solid region $E$.
+
+\subsection*{Integration Over a Rectangular Box}
+If the region $E$ is a rectangular box $[a, b] \times [c, d] \times [r, s]$, Fubini's Theorem for triple integrals allows us to evaluate the integral in any of the six possible orders:
+\[ \iiint_E f(x, y, z) \, dV = \int_r^s \int_c^d \int_a^b f(x, y, z) \, dx \, dy \, dz \]
+
+\subsection*{General Solid Regions}
+Most solids in MAT491 are defined by surfaces. A Type I solid region lies between the graphs of two continuous functions of $x$ and $y$:
+\[ E = \{ (x, y, z) \mid (x, y) \in D, \quad u_1(x, y) \leq z \leq u_2(x, y) \} \]
+where $D$ is the projection of $E$ onto the $xy$-plane. The integral is evaluated as:
+\[ \iiint_E f(x, y, z) \, dV = \iint_D \left[ \int_{u_1(x, y)}^{u_2(x, y)} f(x, y, z) \, dz \right] dA \]
+
+
+
+\subsection*{Example 1: Evaluating a Basic Triple Integral}
+\textbf{Problem:} Evaluate $\iiint_E xy \, z^2 \, dV$, where $E$ is the rectangular box $[0, 1] \times [-1, 2] \times [0, 3]$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Set up the iterated integral:}
+    \[ \int_0^3 \int_{-1}^2 \int_0^1 xy \, z^2 \, dx \, dy \, dz \]
+    \item \textbf{Integrate with respect to $x$:}
+    \[ \int_0^3 \int_{-1}^2 [\frac{1}{2}x^2 y \, z^2]_0^1 \, dy \, dz = \int_0^3 \int_{-1}^2 \frac{1}{2}y \, z^2 \, dy \, dz \]
+    \item \textbf{Integrate with respect to $y$:}
+    \[ \int_0^3 [\frac{1}{4}y^2 \, z^2]_{-1}^2 \, dz = \int_0^3 (\frac{4}{4}z^2 - \frac{1}{4}z^2) \, dz = \int_0^3 \frac{3}{4}z^2 \, dz \]
+    \item \textbf{Integrate with respect to $z$:}
+    \[ [\frac{1}{4}z^3]_0^3 = \frac{27}{4} = 6.75 \]
+\end{enumerate}
+
+\subsection*{Example 2: Volume of a Solid}
+\textbf{Problem:} Set up a triple integral in Cartesian coordinates to find the volume of the solid $G$ bounded below by the plane $z = 1$, above by the sphere $x^2 + y^2 + z^2 = 4$, and within the cylinder $x^2 + y^2 = 2$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Identify the bounds for $z$:}
+    The solid is bounded below by $z = 1$ and above by the top half of the sphere $z = \sqrt{4 - x^2 - y^2}$.
+    \item \textbf{Identify the projection $D$ on the $xy$-plane:}
+    The solid is "within the cylinder," so $D$ is the disk $x^2 + y^2 \leq 2$.
+    \item \textbf{Set up the triple integral:}
+    \[ V = \iiint_G 1 \, dV = \iint_D \left[ \int_{1}^{\sqrt{4-x^2-y^2}} 1 \, dz \right] dA \]
+    \item \textbf{Express with $x$ and $y$ limits:}
+    Using $D$ as a Type I region: $-\sqrt{2} \leq x \leq \sqrt{2}$ and $-\sqrt{2-x^2} \leq y \leq \sqrt{2-x^2}$.
+    \[ V = \int_{-\sqrt{2}}^{\sqrt{2}} \int_{-\sqrt{2-x^2}}^{\sqrt{2-x^2}} \int_{1}^{\sqrt{4-x^2-y^2}} \, dz \, dy \, dx \]
+\end{enumerate}
+
+\subsection*{Practice Exercise}
+\textbf{Question:} Evaluate $\iiint_E z \, dV$, where $E$ is the region bounded by the planes $x=0, y=0, z=0,$ and $x+y+z=1$.

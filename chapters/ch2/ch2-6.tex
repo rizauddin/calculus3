@@ -1,0 +1,98 @@
+% !TEX root = ../../main.tex
+\section{Planes in 3-Space}
+\begin{quote}
+``Deriving the general equation of a plane using a point and a normal vector.''
+\end{quote}
+A plane in space is determined by a point $P_0(x_0, y_0, z_0)$ and a vector $\vec{n} = \langle a, b, c \rangle$ that is orthogonal (perpendicular) to the plane. This vector $\vec{n}$ is called the \textbf{normal vector}.
+
+\subsection*{Equations of a Plane}
+\begin{itemize}
+    \item \textbf{Vector Equation:} $\vec{n} \cdot (\vec{r} - \overrightarrow{r_0}) = 0$.
+    \item \textbf{Scalar Equation:} $a(x - x_0) + b(y - y_0) + c(z - z_0) = 0$.
+    \item \textbf{General Linear Equation:} $ax + by + cz + d = 0$.
+\end{itemize}
+
+\subsection*{Parallel and Perpendicular Planes}
+Two planes are parallel if their normal vectors are parallel. They are perpendicular if their normal vectors are orthogonal ($\vec{n}_1 \cdot \vec{n}_2 = 0$).
+
+\subsection*{Distance from a Point to a Plane}
+
+The distance from a point $P(x_0, y_0, z_0)$ to the plane 
+$ax + by + cz + d = 0$ is:
+
+\[
+D = \frac{|ax_0 + by_0 + cz_0 + d|}{\sqrt{a^2 + b^2 + c^2}}
+\]
+
+\paragraph{Geometric Idea:}
+This formula comes from projecting the vector from any point on the plane 
+to $P$ onto the normal vector $\vec{n} = \langle a,b,c\rangle$.
+
+\subsection*{Example 1: Finding the Equation of a Plane}
+\textbf{Problem:} Find the general equation of the plane $P$ that passes through the points $A(1, 2, -1)$, $B(2, 3, 1)$, and $C(2, 2, -5)$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Find two vectors in the plane:
+    \[ \overrightarrow{AB} = \langle 2-1, 3-2, 1-(-1) \rangle = \langle 1, 1, 2 \rangle \]
+    \[ \overrightarrow{AC} = \langle 2-1, 2-2, -5-(-1) \rangle = \langle 1, 0, -4 \rangle \]
+    \item Find the normal vector $\vec{n}$ using the cross product:
+    \[ \vec{n} = \overrightarrow{AB} \times \overrightarrow{AC} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 1 & 1 & 2 \\ 1 & 0 & -4 \end{vmatrix} = (-4 - 0)\hat{i} - (-4 - 2)\hat{j} + (0 - 1)\hat{k} = \langle -4, 6, -1 \rangle \]
+
+    \paragraph{Note:} Any non-zero scalar multiple of this vector is also a valid normal vector.
+
+    \item Use point $A(1, 2, -1)$ and $\vec{n} = \langle -4, 6, -1 \rangle$ in the scalar equation:
+    \[ -4(x - 1) + 6(y - 2) - 1(z + 1) = 0 \]
+    \item \textbf{Final Equation:}
+    \[ -4x + 4 + 6y - 12 - z - 1 = 0 \implies -4x + 6y - z = 9 \]
+
+\end{enumerate}
+
+\subsection*{Example 2: Plane Perpendicular to a Line}
+\textbf{Problem:} Find the equation of the plane through the point $(4, -3, 1)$ that is perpendicular to the line:
+\[ x = 1 + 2t, \quad y = 3 - 4t, \quad z = 5 + t \]
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Identify the normal vector:} Since the plane is perpendicular to the line, the direction vector of the line is the normal vector of the plane.
+    \[ \vec{n} = \langle 2, -4, 1 \rangle \]
+    \item Use the point $P_0(4, -3, 1)$:
+    \[ 2(x - 4) - 4(y - (-3)) + 1(z - 1https://mirror.ctan.org/systems/mac/mactex/MacTeX.pkg) = 0 \]
+    \item \textbf{Simplify:}
+    \[ 2x - 8 - 4y - 12 + z - 1 = 0 \implies 2x - 4y + z = 21 \]
+\end{enumerate}
+
+\subsection*{Example 3: Distance from a Point to a Plane}
+
+\textbf{Problem:} Find the distance from the point $P(1, 2, -1)$ 
+to the plane $2x - y + 2z - 3 = 0$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Use the distance formula:
+    \[
+    D = \frac{|ax_0 + by_0 + cz_0 + d|}
+             {\sqrt{a^2 + b^2 + c^2}}
+    \]
+
+    \item Substitute $a=2$, $b=-1$, $c=2$, $d=-3$ and $(x_0,y_0,z_0)=(1,2,-1)$:
+    \[
+    D = \frac{|2(1) - 1(2) + 2(-1) - 3|}
+             {\sqrt{2^2 + (-1)^2 + 2^2}}
+    \]
+
+    \item Simplify:
+    \[
+    D = \frac{|2 - 2 - 2 - 3|}
+             {\sqrt{4 + 1 + 4}}
+      = \frac{5}{3}.
+    \]
+
+  \item \textbf{Interpretation:} 
+This distance represents the length of the perpendicular line segment 
+from the point $P$ to the plane.
+\end{enumerate}
+
+\subsection*{Practice Exercise}
+\textbf{Question:} Find the distance between the parallel planes $2x + 3y + z - 14 = 0$ and $-6x - 9y - 3z = 1$.
+\textit{Hint: Use the distance formula for parallel planes $D = \frac{|d_2 - d_1|}{\sqrt{a^2 + b^2 + c^2}}$ after ensuring the coefficients of the first three terms match.}

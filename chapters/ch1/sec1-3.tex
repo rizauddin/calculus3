@@ -1,0 +1,254 @@
+% !TEX root = ../../main.tex
+\section{Polar Curves}
+
+\begin{quote}
+``Techniques for identifying and sketching common polar shapes, including circles, cardioids, and rose curves.''
+\end{quote}
+In polar coordinates, many curves have simpler equations than their Cartesian counterparts. The most common curves include circles, cardioids, and rose curves.
+
+\subsection*{Example 1: Sketching and Identifying Curves}
+\textbf{Problem:} Sketch the following polar curves on the same diagram:
+\[ r_1 = 4 \cos \theta \quad \text{and} \quad r_2 = 2 \]
+
+\textbf{Solution:}
+\begin{itemize}
+%     \item \textbf{Curve $r_2 = 2$:} This represents a circle centered at the origin (pole) with a constant radius of 2.
+%     \item \textbf{Curve $r_1 = 4 \cos \theta$:} 
+%     \begin{itemize}
+%         \item At $\theta = 0, r = 4$.
+%         \item At $\theta = \pi/2, r = 0$.
+%         \item At $\theta = \pi, r = -4$ (which plots back at $\theta = 0$).
+%         This represents a circle with radius 2, centered at $(2, 0)$ in rectangular coordinates.
+%           \item At $\theta = \pi$, $r = -4$. 
+% Since a negative $r$ value means the point is plotted in the opposite direction,
+% \[
+% (-4, \pi) = (4, 0).
+% \]
+%     \end{itemize}
+
+%   \item Plot both curves on the same polar axes.
+
+%---------------------------------
+\item \textbf{Curve $r_2 = 2$:}
+
+Since $r$ is constant, every point is at a fixed distance 2 from the pole.
+
+\[
+r = 2
+\]
+
+This represents a \textbf{circle centered at the origin} with radius 2.
+
+\vspace{0.5em}
+
+%---------------------------------
+\item \textbf{Curve $r_1 = 4\cos\theta$:}
+
+Multiply both sides by $r$ to convert to rectangular form:
+\[
+r^2 = 4r\cos\theta.
+\]
+
+Using $r^2 = x^2 + y^2$ and $r\cos\theta = x$, we obtain
+\[
+x^2 + y^2 = 4x.
+\]
+
+Completing the square:
+\[
+(x - 2)^2 + y^2 = 2^2.
+\]
+
+Thus, $r = 4\cos\theta$ represents a \textbf{circle centered at $(2,0)$ with radius 2.}
+
+\vspace{0.5em}
+
+\item \textbf{Intersection Points:}
+
+At intersection points, $r$ must be equal for both curves:
+
+\[
+2 = 4\cos\theta
+\quad \Rightarrow \quad
+\cos\theta = \frac{1}{2}.
+\]
+
+In $0 \le \theta < 2\pi$, this gives
+\[
+\theta = \frac{\pi}{3}
+\quad \text{and} \quad
+\theta = \frac{5\pi}{3}.
+\]
+
+Thus the curves intersect at
+\[
+(2,\tfrac{\pi}{3})
+\quad \text{and} \quad
+(2,\tfrac{5\pi}{3}).
+\]
+
+\vspace{0.5em}
+
+\item \textbf{Remark on Negative Radius:}
+
+At $\theta = \pi$,
+\[
+r = 4\cos\pi = -4.
+\]
+
+A negative radius means the point is plotted in the opposite direction:
+\[
+(-4,\pi) = (4,0).
+\]
+
+This confirms the circle touches the point $(4,0)$.
+
+\vspace{0.5em}
+
+\item \textbf{Graph:}
+
+Plot both circles on the same axes to visualise their positions and intersection points.
+
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    axis equal image,
+    width=0.65\linewidth,
+    xmin=-4, xmax=5,
+    ymin=-3, ymax=4,
+    ticks=none,
+    clip=true,
+    xlabel={$x$},
+    ylabel={$y$},
+    xlabel style={at={(axis description cs:0.95,0.48)}, anchor=west},
+    ylabel style={at={(axis description cs:0.48,0.95)}, anchor=south},
+    legend style={at={(0.98,0.98)}, anchor=north east},
+]
+
+% r = 2  -> x^2 + y^2 = 4
+\addplot[domain=0:2*pi, samples=200, thick]
+    ({2*cos(deg(x))},{2*sin(deg(x))});
+\addlegendentry{$r=2$}
+
+% r = 4 cos(theta) -> (x-2)^2 + y^2 = 4
+\addplot[dashed, domain=0:2*pi, samples=200, thick]
+    ({2+2*cos(deg(x))},{2*sin(deg(x))});
+\addlegendentry{$r=4\cos\theta$}
+
+% Intersection points: (r,theta)=(2,pi/3),(2,5pi/3)
+\addplot[only marks, mark=*] coordinates {(1,1.7320508) (1,-1.7320508)};
+\node[anchor=west] at (axis cs:1,1.7320508) {$(2,\pi/3)$};
+\node[anchor=west] at (axis cs:1,-1.7320508) {$(2,5\pi/3)$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+
+\end{itemize}
+
+
+
+% \subsection*{Example 2: Finding Intersection Points}
+% \textbf{Problem:} Find the intersection points of the two polar curves from Example 1:
+% \[ r_1 = 4 \cos \theta \quad \text{and} \quad r_2 = 2 \quad \text{for } 0 \leq \theta \leq 2\pi \]
+
+% \textbf{Solution:}
+% \begin{enumerate}
+%     \item Set the equations equal to each other:
+%     \[ 4 \cos \theta = 2 \]
+%     \item Solve for $\cos \theta$:
+%     \[ \cos \theta = \frac{1}{2} \]
+%     \item Determine the values of $\theta$ in the interval $[0, 2\pi]$:
+%     \[ \theta = \frac{\pi}{3} \quad \text{and} \quad \theta = \frac{5\pi}{3} \]
+%     \item Find the corresponding $r$ values (which is constant at $r=2$ for $r_2$):
+%     \item \textbf{Intersection Points:} $(2, \pi/3)$ and $(2, 5\pi/3)$.
+%       \item \textbf{Remark:} 
+% No additional intersections arise from negative $r$ values, since $r_2 = 2$ is always positive.
+% \end{enumerate}
+
+\subsection*{Example 2: Working with Cardioids}
+\textbf{Problem:} Find the intersection points of the cardioid $r_1 = 2 + 2 \sin \theta$ and the circle $r_2 = 6 \sin \theta$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Set $r_1 = r_2$:
+    \[ 2 + 2 \sin \theta = 6 \sin \theta \]
+    \item Simplify and solve for $\sin \theta$:
+    \[ 2 = 4 \sin \theta \implies \sin \theta = \frac{1}{2} \]
+    \item Find $\theta$ values:
+    \[ \theta = \frac{\pi}{6} \quad \text{and} \quad \theta = \frac{5\pi}{6} \]
+    \item Calculate $r$ at $\theta = \pi/6$:
+    \[ r = 6 \sin(\pi/6) = 6(1/2) = 3 \]
+    \item \textbf{Intersection Points:} $(3, \pi/6)$ and $(3, 5\pi/6)$. Note that both curves also pass through the origin (pole) when $r=0$.
+    \item \textbf{Additional Intersection at the Pole:}
+
+      For the cardioid,
+\[
+2 + 2\sin\theta = 0
+\Rightarrow \sin\theta = -1
+\Rightarrow \theta = \frac{3\pi}{2}.
+\]
+For the circle,
+\[
+6\sin\theta = 0
+\Rightarrow \sin\theta = 0.
+\]
+Hence, both curves pass through the origin.
+\end{enumerate}
+
+\begin{center}
+
+\begin{tikzpicture}
+\begin{axis}[
+axis lines=middle,
+axis equal image,
+width=0.8\linewidth,
+xmin=-5, xmax=5,
+ymin=-2, ymax=8,
+xlabel={$x$},
+ylabel={$y$},
+legend style={at={(1,0.98)},anchor=north east},
+]
+
+% Cardioid r = 2 + 2 sin(theta)
+\addplot[
+domain=0:360,
+samples=300,
+thick
+]
+(
+{(2+2*sin(x))*cos(x)},
+{(2+2*sin(x))*sin(x)}
+);
+\addlegendentry{$r=2+2\sin\theta$}
+
+% Circle r = 6 sin(theta)
+\addplot[
+domain=0:360,
+samples=300,
+thick,
+dashed
+]
+(
+{6*sin(x)*cos(x)},
+{6*sin(x)^2}
+);
+\addlegendentry{$r=6\sin\theta$}
+
+% Intersection points
+\addplot[only marks, mark=*]
+coordinates {(2.598,1.5) (-2.598,1.5)};
+
+\node[anchor=south] at (axis cs:2.598,1.5) {$(3,\pi/6)$};
+\node[anchor=south] at (axis cs:-2.598,1.5) {$(3,5\pi/6)$};
+
+\end{axis}
+\end{tikzpicture}
+
+\end{center}
+
+\subsection*{Workbook Practice Task}
+\textbf{Question:} Sketch the polar curves $r = 1 + \cos \theta$ (cardioid) and $r = 1$ (circle). Shade the region that lies \textbf{outside} the cardioid but \textbf{inside} the circle.

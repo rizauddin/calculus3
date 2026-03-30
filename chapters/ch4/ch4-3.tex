@@ -1,0 +1,135 @@
+% !TEX root = ../../main.tex
+\section{Double Integrals in Polar Coordinates}
+\begin{quote}
+``Using $r \, dr \, d\theta$ to simplify integration over regions with circular or radial symmetry.''
+\end{quote}
+When a region $D$ has circular or radial symmetry, it is often much easier to evaluate a double integral using polar coordinates rather than rectangular coordinates.
+
+\subsection*{Change of Variables Formula}
+To convert a double integral from rectangular to polar coordinates, we use the following substitutions:
+\begin{itemize}
+    \item $x = r \cos \theta$
+    \item $y = r \sin \theta$
+    \item $x^2 + y^2 = r^2$
+    \item $dA = r \, dr \, d\theta$ (Note the extra factor of $r$)
+\end{itemize}
+The double integral becomes:
+\[ \iint_D f(x, y) \, dA = \int_{\theta=\alpha}^{\beta} \int_{r=h_1(\theta)}^{h_2(\theta)} f(r \cos \theta, r \sin \theta) \, r \, dr \, d\theta \]
+
+\subsection*{Example 1: Evaluating a Basic Polar Integral}
+\textbf{Problem:} Evaluate $\iint_D (x + y) \, dA$, where $D$ is the region in the first quadrant that lies between the circles $x^2 + y^2 = 4$ and $x^2 + y^2 = 9$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Identify Polar Bounds:}
+    \begin{itemize}
+        \item The circles have radii $r = 2$ and $r = 3$. So, $2 \leq r \leq 3$.
+        \item Since $D$ is in the first quadrant, $0 \leq \theta \leq \pi/2$.
+    \end{itemize}
+    \item \textbf{Set up the Integral:}
+      \[ \int_{\theta=0}^{\pi/2} \int_{r=2}^3 (r \cos \theta + r \sin \theta) \, r \, dr \, d\theta = \int_{\theta=0}^{\pi/2} \int_{r=2}^3 r^2(\cos \theta + \sin \theta) \, dr \, d\theta \]
+    \item \textbf{Evaluate the inner integral (with respect to $r$):}
+    \[ (\cos \theta + \sin \theta) \left[ \frac{1}{3}r^3 \right]_2^3 = (\cos \theta + \sin \theta) \left( \frac{27}{3} - \frac{8}{3} \right) = \frac{19}{3}(\cos \theta + \sin \theta) \]
+    \item \textbf{Evaluate the outer integral (with respect to $\theta$):}
+    \[ \frac{19}{3} \int_0^{\pi/2} (\cos \theta + \sin \theta) \, d\theta = \frac{19}{3} \left[\sin \theta - \cos \theta\right]_0^{\pi/2} \]
+    \[ = \frac{19}{3} \left[\left(\sin \frac{\pi}{2} - \cos \frac{\pi}{2}\right) - (\sin 0 - \cos 0)\right] = \frac{19}{3} \left[(1 - 0) - (0 - 1)\right] = \frac{38}{3} \]
+
+    \begin{center}
+\begin{tikzpicture}[scale=1.4]
+
+% Axes
+\draw[->] (0,0) -- (3.8,0) node[right] {$x$};
+\draw[->] (0,0) -- (0,3.8) node[above] {$y$};
+
+% Shaded quarter-annulus region
+\fill[gray!25]
+  (3,0)
+  arc[start angle=0,end angle=90,radius=3]
+  -- (0,2)
+  arc[start angle=90,end angle=0,radius=2]
+  -- cycle;
+
+% Outer circle arc r=3
+\draw[thick] (3,0) arc[start angle=0,end angle=90,radius=3];
+
+% Inner circle arc r=2
+\draw[thick] (2,0) arc[start angle=0,end angle=90,radius=2];
+
+% Radius labels
+\node at (2.45,2.45) {$r=3$};
+\node at (1.55,1.55) {$r=2$};
+
+% Optional axis tick labels
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[left] at (0,2) {$2$};
+\node[left] at (0,3) {$3$};
+
+\end{tikzpicture}
+
+Region between \(r=2\) and \(r=3\) in the first quadrant.
+\end{center}
+
+
+\end{enumerate}
+
+\subsection*{Example 2: Region Above the x-axis}
+\textbf{Problem:} Find the area of the region $R$ outside $x^2 + y^2 = 9$ and inside $x^2 + y^2 = 25$ that is above the x-axis.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Convert to Polar:}
+    \begin{itemize}
+        \item Circles are $r = 3$ and $r = 5$. So, $3 \leq r \leq 5$.
+        \item Above the x-axis means $0 \leq \theta \leq \pi$.
+    \end{itemize}
+    \item \textbf{Area Integral Formula:} $Area = \iint_R 1 \, dA$.
+      \[ Area = \int_{\theta=0}^{\pi} \int_{r=3}^5 r \, dr \, d\theta \]
+    \item \textbf{Evaluate:}
+    Inner: $\displaystyle \left[\frac{1}{2}r^2\right]_3^5 = \frac{1}{2}(25 - 9) = 8$.
+    Outer: $\displaystyle \int_0^{\pi} 8 \, d\theta = \left[8\theta\right]_0^{\pi} = 8\pi$.
+
+
+
+\end{enumerate}
+
+% Requires: \usepackage{tikz}
+% Optional (for nicer arrows/angles): \usetikzlibrary{arrows.meta,angles,quotes}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65, >=Latex]
+
+% Axes
+\draw[->] (-6,0) -- (6,0) node[below right] {$x$};
+\draw[->] (0,-1) -- (0,6) node[above left] {$y$};
+
+% Semi-annulus boundaries (r=3 and r=5), above x-axis
+\draw[thick] (5,0) arc[start angle=0, end angle=180, radius=5];
+\draw[thick] (3,0) arc[start angle=0, end angle=180, radius=3];
+
+% Shade the region between the arcs (upper semi-annulus)
+\fill[gray!20]
+  (5,0) arc[start angle=0, end angle=180, radius=5]
+  -- (-3,0) arc[start angle=180, end angle=0, radius=3]
+  -- cycle;
+
+% Labels on arcs
+\node[above right] at (4.2,2.7) {$r=5$};
+\node[above right] at (2.5,1.5) {$r=3$};
+
+% Indicate theta range: 0 to pi
+\draw[thick] (1.4,0) arc[start angle=0, end angle=180, radius=1.4];
+\node at (0,1.7) {$0\le \theta \le \pi$};
+
+% A sample radial line and r-range label
+\draw[dashed] (0,0) -- ({5*cos(60)},{5*sin(60)});
+\node[right] at ({3.8*cos(60)},{3.8*sin(60)}) {$3\le r \le 5$};
+
+% Origin
+\node[below left] at (0,0) {$O$};
+
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Practice Exercise}
+\textbf{Question:} Evaluate $\iint_D e^{x^2+y^2} \, dA$, where $D$ is the unit disk $x^2 + y^2 \leq 1$.

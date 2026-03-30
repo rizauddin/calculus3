@@ -1,0 +1,247 @@
+% !TEX root = ../../main.tex
+\section{Tangent Lines and Arc Length for Parametric and Polar Curves}
+\begin{quote}
+\begin{itemize}
+    \item \textbf{Tangent Lines:} Methods for calculating $\frac{dy}{dx}$ for both parametric equations and polar curves.
+    \item \textbf{Arc Length:} Using definite integrals to find the exact length of a curve over a specified interval or parameter range.
+\end{itemize}
+\end{quote}
+This section addresses two fundamental calculus applications: finding the slope of a curve at a specific point and calculating the distance along a curve.
+
+\subsection*{Calculus of Parametric Curves}
+
+For a curve defined by $x = f(t)$ and $y = g(t)$, the following formulas apply:
+\begin{itemize}
+    \item \textbf{Tangent Slope:} $\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$ provided $dx/dt \neq 0$.
+    \item \textbf{Arc Length ($L$):} $L = \int_{a}^{b} \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2} \, dt$.
+\end{itemize}
+
+\subsection*{Calculus of Polar Curves}
+
+For a curve defined by $r = f(\theta)$:
+\begin{itemize}
+    \item \textbf{Tangent Slope:} Since $x = r \cos \theta$ and $y = r \sin \theta$, we use the product rule:
+    \[ \frac{dy}{dx} = \frac{\frac{dr}{d\theta}\sin \theta + r \cos \theta}{\frac{dr}{d\theta}\cos \theta - r \sin \theta} \]
+    \item \textbf{Arc Length ($L$):} $L = \int_{\alpha}^{\beta} \sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2} \, d\theta$.
+\end{itemize}
+
+\subsection*{Example 1: Tangent Line of a Parametric Curve}
+\textbf{Problem:} Find the slope of the tangent line to the curve $x = t - \sin t$, $y = 1 - \cos t$ at $t = \pi/3$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item Find the derivatives with respect to $t$:
+    \[ \frac{dx}{dt} = 1 - \cos t, \quad \frac{dy}{dt} = \sin t \]
+    \item Apply the slope formula:
+    \[ \frac{dy}{dx} = \frac{\sin t}{1 - \cos t} \]
+    \item Evaluate at $t = \pi/3$:
+    \[ \left. \frac{dy}{dx} \right|_{t=\pi/3} = \frac{\sin(\pi/3)}{1 - \cos(\pi/3)} = \frac{\sqrt{3}/2}{1 - 1/2} = \frac{\sqrt{3}/2}{1/2} = \sqrt{3} \]
+\end{enumerate}
+
+% \subsection*{Example 2: Arc Length of a Polar Curve}
+% \textbf{Problem:} Find the arc length of the circle $r = 2$ that lies \textbf{inside} the cardioid $r = 4 \cos \theta$.
+
+% \textbf{Solution:}
+% \begin{enumerate}
+%     \item \textbf{Find the interval:} From previous sections, we know these curves intersect at $\theta = -\pi/3$ and $\theta = \pi/3$. The circle is inside the cardioid for $-\pi/3 \leq \theta \leq \pi/3$.
+%     \item \textbf{Identify components:} For $r = 2$, $\frac{dr}{d\theta} = 0$.
+%     \item \textbf{Set up the integral:}
+%     \[ L = \int_{-\pi/3}^{\pi/3} \sqrt{2^2 + 0^2} \, d\theta = \int_{-\pi/3}^{\pi/3} 2 \, d\theta \]
+%     \item \textbf{Evaluate:}
+%     \[ L = [2\theta]_{-\pi/3}^{\pi/3} = 2(\pi/3) - 2(-\pi/3) = \frac{4\pi}{3} \]
+% \end{enumerate}
+
+\subsection*{Example 2: Arc Length of a Polar Curve}
+\textbf{Problem:} Find the arc length of the circle $r = 2$ that lies \textbf{inside} the circle $r = 4\cos\theta$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Find the interval:} The curves intersect where $2 = 4\cos\theta$, so
+    \[
+    \cos\theta = \frac{1}{2} \implies \theta = -\frac{\pi}{3}, \frac{\pi}{3}.
+    \]
+    The circle $r=2$ lies inside $r=4\cos\theta$ when $2 \le 4\cos\theta$, i.e. when $-\pi/3 \le \theta \le \pi/3$.
+    \item \textbf{Identify components:} For $r = 2$, $\frac{dr}{d\theta} = 0$.
+    \item \textbf{Set up the integral:}
+    \[
+    L = \int_{-\pi/3}^{\pi/3} \sqrt{2^2 + 0^2} \, d\theta
+      = \int_{-\pi/3}^{\pi/3} 2 \, d\theta
+    \]
+    \item \textbf{Evaluate:}
+    \[
+    L = [2\theta]_{-\pi/3}^{\pi/3} = \frac{4\pi}{3}.
+    \]
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    axis equal image,
+    width=0.65\linewidth,
+    xmin=-4, xmax=7,
+    ymin=-3, ymax=3,
+    ticks=none,
+    clip=true,
+    xlabel={$x$},
+    ylabel={$y$},
+    legend style={at={(0.98,0.98)}, anchor=north east},
+]
+
+% Circle r = 2  -> x^2 + y^2 = 4
+\addplot[dotted, domain=0:2*pi, samples=260, thick]
+    ({2*cos(deg(x))},{2*sin(deg(x))});
+\addlegendentry{$r=2$}
+
+% Circle r = 4 cos(theta) -> (x-2)^2 + y^2 = 4
+\addplot[dashed, domain=0:2*pi, samples=260, thick]
+    ({2+2*cos(deg(x))},{2*sin(deg(x))});
+\addlegendentry{$r=4\cos\theta$}
+
+% Highlight the arc of r=2 that lies inside r=4cos(theta):
+% -pi/3 <= theta <= pi/3
+\addplot[very thick, domain=-pi/3:pi/3, samples=200]
+    ({2*cos(deg(x))},{2*sin(deg(x))});
+
+% Intersection points (r,theta) = (2, pi/3), (2, 5pi/3)
+% Cartesian: (x,y) = (1, ±sqrt(3))
+\addplot[only marks, mark=*] coordinates {(1,1.7320508) (1,-1.7320508)};
+\node[anchor=west] at (axis cs:0.7,2.4) {$(2,\pi/3)$};
+\node[anchor=west] at (axis cs:0.7,-2.4) {$(2,5\pi/3)$};
+
+% Arrow annotation
+\draw[->, thick]
+  (axis cs:2.2,1.2) -- (axis cs:1.7,1.0);
+\node[anchor=west]
+  at (axis cs:2.2,1.2)
+  {Arc inside $r=4\cos\theta$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Example 3: Arc Length Inside a Cardioid}
+
+\textbf{Problem:} Find the arc length of the circle $r = 2$ that lies \textbf{inside} the cardioid $r = 2 + 2\sin\theta$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Find intersection points:}
+    \[
+    2 = 2 + 2\sin\theta 
+    \implies 2\sin\theta = 0 
+    \implies \sin\theta = 0.
+    \]
+    Hence $\theta = 0, \pi$.
+
+    \item \textbf{Determine the interval:}
+
+    The circle $r=2$ lies inside the cardioid when
+    \[
+    2 \le 2 + 2\sin\theta
+    \implies \sin\theta \ge 0.
+    \]
+
+    This occurs for
+    \[
+    0 \le \theta \le \pi.
+    \]
+
+    \item \textbf{Arc length formula:}
+
+    For $r=2$, we have $\frac{dr}{d\theta}=0$.
+
+    \[
+    L = \int_0^{\pi} \sqrt{2^2 + 0^2}\, d\theta
+      = \int_0^{\pi} 2\, d\theta.
+    \]
+
+    \item \textbf{Evaluate:}
+    \[
+    L = [2\theta]_0^{\pi} = 2\pi.
+    \]
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    axis equal image,
+    width=0.7\linewidth,
+    xmin=-3, xmax=7,
+    ymin=-3, ymax=5,
+    ticks=none,
+    clip=true,
+    xlabel={$x$},
+    ylabel={$y$},
+    legend style={at={(0.98,0.98)}, anchor=north east},
+]
+
+% Circle r = 2
+\addplot[dashed, domain=0:2*pi, samples=240, thick]
+    ({2*cos(deg(x))},{2*sin(deg(x))});
+\addlegendentry{$r=2$}
+
+% Cardioid r = 2 + 2 sin(theta)
+\addplot[dotted, domain=0:2*pi, samples=400, thick]
+    ({(2+2*sin(deg(x)))*cos(deg(x))},
+     {(2+2*sin(deg(x)))*sin(deg(x))});
+\addlegendentry{$r=2+2\sin\theta$}
+
+% Highlighted arc (0 to pi)
+\addplot[very thick, domain=0:pi, samples=200]
+    ({2*cos(deg(x))},{2*sin(deg(x))});
+
+% Intersection points
+\addplot[only marks, mark=*] coordinates {(2,0) (-2,0)};
+\node[anchor=south] at (axis cs:2,0) {$\theta=0$};
+\node[anchor=south] at (axis cs:-2,0) {$\theta=\pi$};
+
+% Arrow annotation
+\draw[->, thick]
+  (axis cs:2.2,1.2) -- (axis cs:1.7,1.0);
+\node[anchor=west]
+  at (axis cs:2.2,1.2)
+  {Arc inside $r=2+2\sin\theta$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Remark.}
+Not all arc length integrals simplify to a constant. 
+In many cases, the expression $\sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2}$ 
+leads to more complicated integrals that require additional algebraic or 
+trigonometric techniques. The key objective at this stage is to correctly 
+identify the interval and set up the integral.
+
+\subsection*{Example 4: Setting Up Arc Length}
+\textbf{Problem:} Set up the integral only to determine the arc length of $r = 6 \sin \theta$ that lies \textbf{outside} $r = 2 + 2 \sin \theta$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Find the intersection points:}
+    \[
+    6\sin\theta = 2 + 2\sin\theta
+    \implies 4\sin\theta = 2
+    \implies \sin\theta = \frac{1}{2}
+    \implies \theta = \frac{\pi}{6}, \frac{5\pi}{6}.
+    \]
+    \item \textbf{Determine the interval (outside condition):} The curve $r=6\sin\theta$ lies outside $r=2+2\sin\theta$ when
+    \[
+    6\sin\theta \ge 2 + 2\sin\theta \iff \sin\theta \ge \frac{1}{2},
+    \]
+    which gives $\frac{\pi}{6} \le \theta \le \frac{5\pi}{6}$.
+    \item \textbf{Find $\frac{dr}{d\theta}$:} For $r = 6 \sin \theta$,
+    \[
+    \frac{dr}{d\theta} = 6\cos\theta.
+    \]
+    \item \textbf{Set up the arc length integral:}
+    \[
+    L = \int_{\pi/6}^{5\pi/6} \sqrt{(6 \sin \theta)^2 + (6 \cos \theta)^2} \, d\theta
+    = \int_{\pi/6}^{5\pi/6} 6 \, d\theta.
+    \]
+\end{enumerate}
+
+\subsection*{Workbook Practice Task}
+\textbf{Question:} Find the exact length of the parametric curve $x = e^t \cos t$, $y = e^t \sin t$ for $0 \leq t \leq 1$.
